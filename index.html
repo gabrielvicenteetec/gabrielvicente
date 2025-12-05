@@ -1,0 +1,1719 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bread of Minecraft - Artefatos</title>
+    <!-- Favicon -->
+    <link rel="icon" href="imagens/logo.png" type="image/png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* ===== VARIÁVEIS E RESET ===== */
+        :root {
+            --mc-dark: #2d2d2d;
+            --mc-darker: #1a1a1a;
+            --mc-green: #55aa55;
+            --mc-red: #aa0000;
+            --mc-blue: #5555ff;
+            --mc-purple: #aa00aa;
+            --mc-yellow: #ffaa00;
+            --mc-gray: #aaaaaa;
+            --mc-light: #f5f5f5;
+            --mc-border: #555555;
+            --mc-shadow: rgba(0, 0, 0, 0.7);
+            
+            --border-sangue: #aa0000;
+            --border-energia: #55aa55;
+            --border-conhecimento: #5555ff;
+            --border-morte: #555555;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        /* ===== TIPOGRAFIA ===== */
+        @font-face {
+            font-family: 'Minecraft';
+            src: url('https://fonts.cdnfonts.com/s/14550/Minecraft.woff') format('woff');
+            font-display: swap;
+        }
+        
+        body {
+            background-color: var(--mc-darker);
+            color: var(--mc-light);
+            font-family: 'Minecraft', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        /* ===== LAYOUT CONTAINER ===== */
+        .mc-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            width: 100%;
+        }
+        
+        /* ===== BOTÃO DE TRADUÇÃO ===== */
+        .language-switcher {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+        }
+        
+        .lang-btn {
+            background: linear-gradient(145deg, var(--mc-blue), #3333cc);
+            color: white;
+            border: 4px solid #2222aa;
+            padding: 10px 20px;
+            font-family: 'Minecraft', monospace;
+            font-size: 1rem;
+            cursor: pointer;
+            box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.5);
+            text-decoration: none;
+            border-radius: 4px;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            white-space: nowrap;
+            text-align: center;
+            z-index: 1001;
+        }
+        
+        .lang-btn:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.5);
+            background: linear-gradient(145deg, #4444ff, var(--mc-blue));
+        }
+        
+        /* ===== HEADER ===== */
+        .mc-header {
+            background: 
+                linear-gradient(to bottom, rgba(0, 0, 0, 0.7) 0%, rgba(26, 26, 26, 0.8) 100%),
+                url('imagens/fundo.jpeg') center/cover no-repeat;
+            padding: 25px 0;
+            border-bottom: 8px solid var(--mc-border);
+            position: relative;
+            box-shadow: 0 4px 20px var(--mc-shadow);
+            min-height: 250px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .mc-header::after {
+            content: "";
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, 
+                var(--mc-red) 0%, 
+                var(--mc-green) 25%, 
+                var(--mc-blue) 50%, 
+                var(--mc-border) 75%, 
+                var(--mc-yellow) 100%);
+            z-index: 1;
+        }
+        
+        .header-bg-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, rgba(45, 0, 0, 0.4) 0%, rgba(0, 45, 0, 0.4) 25%, rgba(0, 0, 45, 0.4) 50%, rgba(45, 45, 45, 0.4) 75%, rgba(255, 170, 0, 0.4) 100%);
+            mix-blend-mode: multiply;
+            z-index: 0;
+        }
+        
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 15px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .header-buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .curiosity-btn, .extra-btn {
+            background: linear-gradient(145deg, var(--mc-yellow), #cc8800);
+            color: #2d2d2d;
+            border: 4px solid #aa6600;
+            padding: 12px 25px;
+            font-family: 'Minecraft', monospace;
+            font-size: 1.1rem;
+            cursor: pointer;
+            box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.5);
+            text-decoration: none;
+            border-radius: 4px;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            white-space: nowrap;
+            text-align: center;
+        }
+        
+        .extra-btn {
+            background: linear-gradient(145deg, var(--mc-purple), #770077);
+            border-color: #550055;
+            color: white;
+        }
+        
+        .curiosity-btn:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.5);
+            background: linear-gradient(145deg, #ffcc00, var(--mc-yellow));
+        }
+        
+        .extra-btn:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.5);
+            background: linear-gradient(145deg, #cc00cc, var(--mc-purple));
+        }
+        
+        .header-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+            position: relative;
+            z-index: 2;
+            width: 100%;
+        }
+        
+        .logo-title-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 25px;
+            flex-wrap: wrap;
+            width: 100%;
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        
+        .logo-real {
+            width: 80px;
+            height: 80px;
+            object-fit: contain;
+            filter: drop-shadow(3px 3px 0 #000) brightness(1.1);
+            transition: transform 0.3s ease;
+            background-color: rgba(0, 0, 0, 0.5);
+            border-radius: 8px;
+            padding: 5px;
+            border: 3px solid var(--mc-yellow);
+        }
+        
+        .logo-real:hover {
+            transform: scale(1.05);
+        }
+        
+        .site-title {
+            font-size: clamp(2rem, 5vw, 3.2rem);
+            color: var(--mc-yellow);
+            text-shadow: 
+                3px 3px 0 #000, 
+                5px 5px 0 rgba(170, 170, 0, 0.3);
+            letter-spacing: 2px;
+            text-align: center;
+        }
+        
+        .site-subtitle {
+            font-size: clamp(0.9rem, 2vw, 1.2rem);
+            color: var(--mc-gray);
+            margin-top: 10px;
+            text-shadow: 2px 2px 0 #000;
+            width: 100%;
+            text-align: center;
+            background-color: rgba(0, 0, 0, 0.6);
+            padding: 10px 20px;
+            border-radius: 4px;
+            border: 2px solid var(--mc-border);
+        }
+        
+        /* ===== SEÇÃO ENTIDADES ===== */
+        .entities-section {
+            padding: 50px 0;
+            background: linear-gradient(180deg, rgba(0,0,0,0.4) 0%, rgba(26,26,26,0.8) 100%);
+            border-bottom: 4px solid var(--mc-border);
+            position: relative;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: clamp(1.8rem, 4vw, 2.5rem);
+            color: var(--mc-yellow);
+            margin-bottom: 40px;
+            text-shadow: 3px 3px 0 #000;
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: "";
+            display: block;
+            width: min(200px, 80%);
+            height: 4px;
+            background: linear-gradient(90deg, transparent, var(--mc-green), transparent);
+            margin: 15px auto 0;
+            box-shadow: 2px 2px 0 #000;
+            border-radius: 2px;
+        }
+        
+        .entities-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+            margin-top: 30px;
+        }
+        
+        .entity-card {
+            background: linear-gradient(145deg, rgba(45,45,45,0.9) 0%, rgba(30,30,30,0.9) 100%);
+            border: 4px solid;
+            padding: 25px 20px;
+            text-align: center;
+            box-shadow: 
+                0 6px 0 rgba(0, 0, 0, 0.5),
+                inset 0 0 20px rgba(0,0,0,0.3);
+            transition: all 0.3s ease;
+            border-radius: 4px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .entity-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 
+                0 10px 15px rgba(0, 0, 0, 0.4),
+                inset 0 0 30px rgba(255,255,255,0.05);
+        }
+        
+        .entity-card.sangue { 
+            border-color: var(--border-sangue); 
+            background: linear-gradient(145deg, rgba(45,0,0,0.9) 0%, rgba(30,0,0,0.9) 100%);
+        }
+        .entity-card.energia { 
+            border-color: var(--border-energia); 
+            background: linear-gradient(145deg, rgba(0,45,0,0.9) 0%, rgba(0,30,0,0.9) 100%);
+        }
+        .entity-card.conhecimento { 
+            border-color: var(--border-conhecimento); 
+            background: linear-gradient(145deg, rgba(0,0,45,0.9) 0%, rgba(0,0,30,0.9) 100%);
+        }
+        .entity-card.morte { 
+            border-color: var(--border-morte); 
+            background: linear-gradient(145deg, rgba(30,30,30,0.9) 0%, rgba(20,20,20,0.9) 100%);
+        }
+        
+        .entity-icon {
+            font-size: 3rem;
+            margin: 15px 0 20px;
+            height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+        }
+        
+        .entity-card.sangue .entity-icon { 
+            color: var(--mc-red); 
+            text-shadow: 0 0 15px rgba(170,0,0,0.7);
+        }
+        .entity-card.energia .entity-icon { 
+            color: var(--mc-green); 
+            text-shadow: 0 0 15px rgba(85,170,85,0.7);
+        }
+        .entity-card.conhecimento .entity-icon { 
+            color: var(--mc-blue); 
+            text-shadow: 0 0 15px rgba(85,85,255,0.7);
+        }
+        .entity-card.morte .entity-icon { 
+            color: var(--mc-gray); 
+            text-shadow: 0 0 15px rgba(170,170,170,0.7);
+        }
+        
+        .entity-title {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            color: white;
+            text-shadow: 2px 2px 0 #000;
+        }
+        
+        .entity-desc {
+            color: var(--mc-gray);
+            font-size: 0.95rem;
+            line-height: 1.6;
+            flex-grow: 1;
+        }
+        
+        /* ===== SEÇÃO ITENS ===== */
+        .items-section {
+            padding: 60px 0;
+            background-color: var(--mc-darker);
+            position: relative;
+        }
+        
+        .items-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            margin-top: 20px;
+        }
+        
+        .mc-item-card {
+            background: linear-gradient(145deg, var(--mc-dark) 0%, #222 100%);
+            border: 4px solid;
+            border-radius: 4px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            box-shadow: 
+                0 6px 0 rgba(0,0,0,0.5),
+                inset 0 0 20px rgba(0,0,0,0.3);
+        }
+        
+        .mc-item-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: currentColor;
+            opacity: 0.5;
+        }
+        
+        .mc-item-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 
+                0 15px 25px var(--mc-shadow),
+                inset 0 0 30px rgba(255,255,255,0.05);
+        }
+        
+        .mc-item-card.sangue { 
+            border-color: var(--border-sangue); 
+            color: var(--border-sangue);
+        }
+        .mc-item-card.energia { 
+            border-color: var(--border-energia); 
+            color: var(--border-energia);
+        }
+        .mc-item-card.conhecimento { 
+            border-color: var(--border-conhecimento); 
+            color: var(--border-conhecimento);
+        }
+        .mc-item-card.morte { 
+            border-color: var(--border-morte); 
+            color: var(--border-morte);
+        }
+        
+        .item-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-bottom: 4px solid;
+            display: block;
+            transition: transform 0.3s ease;
+        }
+        
+        .mc-item-card:hover .item-image {
+            transform: scale(1.03);
+        }
+        
+        .mc-item-card.sangue .item-image { border-color: var(--border-sangue); }
+        .mc-item-card.energia .item-image { border-color: var(--border-energia); }
+        .mc-item-card.conhecimento .item-image { border-color: var(--border-conhecimento); }
+        .mc-item-card.morte .item-image { border-color: var(--border-morte); }
+        
+        .item-content {
+            padding: 20px;
+        }
+        
+        .item-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            gap: 15px;
+        }
+        
+        .item-icon {
+            width: 50px;
+            height: 50px;
+            min-width: 50px;
+            background-color: rgba(0, 0, 0, 0.3);
+            border: 2px solid currentColor;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            box-shadow: inset 0 0 10px rgba(0,0,0,0.5);
+        }
+        
+        .item-title {
+            font-size: 1.4rem;
+            color: white;
+            text-shadow: 2px 2px 0 #000;
+            line-height: 1.2;
+        }
+        
+        .item-type {
+            color: var(--mc-gray);
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+            display: block;
+        }
+        
+        .item-desc {
+            color: #cccccc;
+            font-size: 0.95rem;
+            line-height: 1.5;
+            margin-bottom: 20px;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            min-height: 72px;
+        }
+        
+        .item-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        
+        .mc-tag {
+            padding: 4px 10px;
+            font-size: 0.8rem;
+            border: 2px solid;
+            box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.5);
+            border-radius: 2px;
+            white-space: nowrap;
+        }
+        
+        .tag-sangue { 
+            background-color: rgba(170, 0, 0, 0.2); 
+            color: #ff5555; 
+            border-color: var(--mc-red); 
+        }
+        .tag-energia { 
+            background-color: rgba(0, 170, 0, 0.2); 
+            color: #55ff55; 
+            border-color: var(--mc-green); 
+        }
+        .tag-conhecimento { 
+            background-color: rgba(85, 85, 255, 0.2); 
+            color: #5555ff; 
+            border-color: var(--mc-blue); 
+        }
+        .tag-morte { 
+            background-color: rgba(85, 85, 85, 0.2); 
+            color: #aaaaaa; 
+            border-color: var(--mc-border); 
+        }
+        .tag-unique { 
+            background-color: rgba(255, 170, 0, 0.2); 
+            color: var(--mc-yellow); 
+            border-color: var(--mc-yellow); 
+        }
+        .tag-danger { 
+            background-color: rgba(255, 0, 0, 0.2); 
+            color: #ff5555; 
+            border-color: #ff0000; 
+        }
+        
+        /* ===== MODAL ===== */
+        .mc-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            z-index: 1000;
+            padding: 20px;
+            overflow-y: auto;
+            backdrop-filter: blur(5px);
+        }
+        
+        .mc-modal.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: fadeIn 0.3s ease-out;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .mc-modal-content {
+            background: linear-gradient(145deg, var(--mc-dark) 0%, #222 100%);
+            border: 8px solid var(--mc-border);
+            border-radius: 8px;
+            width: 90%;
+            max-width: 1000px;
+            max-height: 90vh;
+            overflow-y: auto;
+            animation: modalSlideIn 0.4s ease-out;
+            box-shadow: 
+                0 0 50px rgba(0, 0, 0, 0.8),
+                0 20px 60px rgba(0,0,0,0.6);
+            position: relative;
+        }
+        
+        @keyframes modalSlideIn {
+            from { 
+                opacity: 0; 
+                transform: translateY(30px) scale(0.95); 
+            }
+            to { 
+                opacity: 1; 
+                transform: translateY(0) scale(1); 
+            }
+        }
+        
+        .modal-header {
+            padding: 25px 30px;
+            border-bottom: 4px solid var(--mc-border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: linear-gradient(to right, rgba(0,0,0,0.4), transparent);
+            position: relative;
+        }
+        
+        .modal-header::after {
+            content: "";
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, 
+                var(--mc-red) 0%, 
+                var(--mc-green) 25%, 
+                var(--mc-blue) 50%, 
+                var(--mc-border) 75%, 
+                var(--mc-yellow) 100%);
+        }
+        
+        .modal-close {
+            background-color: #aa0000;
+            border: 4px solid #550000;
+            color: white;
+            width: 44px;
+            height: 44px;
+            font-size: 1.8rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.5);
+            font-family: 'Minecraft', monospace;
+            border-radius: 4px;
+            transition: all 0.2s ease;
+        }
+        
+        .modal-close:hover {
+            background-color: #cc0000;
+            transform: translate(-2px, -2px);
+            box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.5);
+        }
+        
+        .modal-body {
+            padding: 30px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+        
+        .modal-image {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border: 6px solid var(--mc-border);
+            box-shadow: 
+                6px 6px 0 rgba(0, 0, 0, 0.5),
+                inset 0 0 20px rgba(0,0,0,0.5);
+            border-radius: 4px;
+            display: block;
+        }
+        
+        .modal-stats {
+            background: linear-gradient(145deg, rgba(0,0,0,0.4) 0%, rgba(20,20,20,0.4) 100%);
+            padding: 20px;
+            border: 4px solid var(--mc-border);
+            margin-top: 20px;
+            border-radius: 4px;
+        }
+        
+        .modal-section-title {
+            font-size: 1.5rem;
+            color: var(--mc-yellow);
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 0 #000;
+            border-bottom: 2px solid var(--mc-border);
+            padding-bottom: 10px;
+            position: relative;
+        }
+        
+        .modal-section-title::after {
+            content: "";
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 100px;
+            height: 2px;
+            background: linear-gradient(90deg, var(--mc-yellow), transparent);
+        }
+        
+        .modal-stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+        
+        .mc-stat-box {
+            background: linear-gradient(145deg, rgba(0,0,0,0.6) 0%, rgba(20,20,20,0.6) 100%);
+            padding: 15px;
+            border: 3px solid;
+            border-radius: 4px;
+            box-shadow: 
+                3px 3px 0 rgba(0, 0, 0, 0.5),
+                inset 0 0 10px rgba(0,0,0,0.3);
+        }
+        
+        .mc-stat-box.sangue { border-color: var(--border-sangue); }
+        .mc-stat-box.energia { border-color: var(--border-energia); }
+        .mc-stat-box.conhecimento { border-color: var(--border-conhecimento); }
+        .mc-stat-box.morte { border-color: var(--border-morte); }
+        
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--mc-gray);
+            margin-bottom: 8px;
+            text-transform: uppercase;
+        }
+        
+        .stat-value {
+            font-size: 1.1rem;
+            color: white;
+            text-shadow: 1px 1px 0 #000;
+        }
+        
+        .modal-lore {
+            background: linear-gradient(145deg, rgba(0,0,0,0.6) 0%, rgba(20,20,20,0.6) 100%);
+            padding: 20px;
+            border: 4px solid var(--mc-yellow);
+            margin-top: 20px;
+            font-style: italic;
+            color: #cccccc;
+            box-shadow: 
+                4px 4px 0 rgba(0, 0, 0, 0.5),
+                inset 0 0 20px rgba(255,170,0,0.1);
+            border-radius: 4px;
+            position: relative;
+        }
+        
+        .modal-lore::before {
+            content: '"';
+            position: absolute;
+            top: -20px;
+            left: 10px;
+            font-size: 4rem;
+            color: var(--mc-yellow);
+            opacity: 0.3;
+            font-family: serif;
+        }
+        
+        .modal-controls {
+            margin-top: 25px;
+        }
+        
+        .mc-control-item {
+            display: flex;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--mc-border);
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .control-key {
+            min-width: 200px;
+            padding: 12px;
+            background: linear-gradient(145deg, #555555, #444);
+            border: 3px solid #333333;
+            color: white;
+            font-weight: bold;
+            box-shadow: 
+                3px 3px 0 rgba(0, 0, 0, 0.5),
+                inset 0 1px 0 rgba(255,255,255,0.1);
+            text-align: center;
+            font-family: 'Minecraft', monospace;
+            border-radius: 4px;
+            flex-shrink: 0;
+        }
+        
+        .control-desc {
+            color: var(--mc-gray);
+            flex: 1;
+        }
+        
+        /* ===== FOOTER ===== */
+        .mc-footer {
+            background: linear-gradient(to top, var(--mc-dark) 0%, #222 100%);
+            padding: 40px 0 30px;
+            border-top: 8px solid var(--mc-border);
+            text-align: center;
+            position: relative;
+        }
+        
+        .mc-footer::before {
+            content: "";
+            position: absolute;
+            top: -8px;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, 
+                var(--mc-yellow) 0%, 
+                var(--mc-border) 25%, 
+                var(--mc-blue) 50%, 
+                var(--mc-green) 75%, 
+                var(--mc-red) 100%);
+        }
+        
+        .footer-logo {
+            font-size: 2rem;
+            color: var(--mc-yellow);
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 0 #000;
+        }
+        
+        .footer-text {
+            color: var(--mc-gray);
+            max-width: 800px;
+            margin: 0 auto 30px;
+            line-height: 1.6;
+            padding: 0 20px;
+        }
+        
+        .copyright {
+            color: #666666;
+            font-size: 0.9rem;
+            border-top: 2px solid var(--mc-border);
+            padding-top: 20px;
+            margin-top: 20px;
+        }
+        
+        /* ===== RESPONSIVIDADE ===== */
+        @media (max-width: 1200px) {
+            .entities-grid,
+            .items-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 1024px) {
+            .modal-body {
+                gap: 20px;
+            }
+            
+            .modal-stats-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .mc-header {
+                min-height: 200px;
+                background-position: center 30%;
+            }
+            
+            .language-switcher {
+                top: 15px;
+                right: 15px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .modal-body {
+                grid-template-columns: 1fr;
+                padding: 20px;
+            }
+            
+            .modal-header {
+                flex-direction: column;
+                text-align: center;
+                gap: 20px;
+                padding: 20px;
+            }
+            
+            .modal-header .item-header {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .entities-grid,
+            .items-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .header-top {
+                flex-direction: column;
+                text-align: center;
+                gap: 20px;
+            }
+            
+            .header-buttons {
+                justify-content: center;
+                width: 100%;
+            }
+            
+            .logo-title-container {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .item-desc {
+                min-height: auto;
+                -webkit-line-clamp: 2;
+            }
+            
+            .entity-icon {
+                font-size: 2.5rem;
+                height: 60px;
+            }
+            
+            .mc-header {
+                min-height: 180px;
+                padding: 15px 0;
+            }
+            
+            .language-switcher {
+                top: 10px;
+                right: 10px;
+            }
+            
+            .lang-btn {
+                padding: 8px 15px;
+                font-size: 0.9rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .mc-container {
+                padding: 0 15px;
+            }
+            
+            .mc-modal-content {
+                width: 95%;
+                padding: 0;
+            }
+            
+            .modal-body {
+                padding: 15px;
+            }
+            
+            .control-key {
+                min-width: 150px;
+            }
+            
+            .item-header {
+                flex-direction: column;
+                text-align: center;
+                gap: 10px;
+            }
+            
+            .item-icon {
+                margin: 0 auto;
+            }
+            
+            .entity-icon {
+                font-size: 2rem;
+                height: 50px;
+            }
+            
+            .header-buttons {
+                flex-direction: column;
+                width: 100%;
+            }
+            
+            .curiosity-btn, .extra-btn {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .mc-header {
+                min-height: 150px;
+            }
+            
+            .language-switcher {
+                position: absolute;
+                top: 10px;
+                right: 10px;
+            }
+        }
+        
+        /* ===== SCROLLBAR PERSONALIZADA ===== */
+        ::-webkit-scrollbar {
+            width: 12px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: var(--mc-dark);
+            border-left: 2px solid var(--mc-border);
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(to bottom, var(--mc-yellow), var(--mc-green));
+            border: 2px solid var(--mc-border);
+            border-radius: 6px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(to bottom, var(--mc-yellow), var(--mc-blue));
+        }
+        
+        /* ===== UTILITÁRIOS ===== */
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+        
+        .loading {
+            opacity: 0.7;
+            pointer-events: none;
+        }
+    </style>
+    <link href="https://fonts.cdnfonts.com/css/minecraft-4" rel="stylesheet">
+</head>
+<body>
+    <!-- Botão de Idioma -->
+    <div class="language-switcher">
+        <button class="lang-btn" id="languageToggle">
+            <i class="fas fa-globe"></i>
+            <span id="languageText">English</span>
+        </button>
+    </div>
+    
+    <!-- Header -->
+    <header class="mc-header" aria-label="Cabeçalho principal">
+        <div class="header-bg-overlay"></div>
+        <div class="mc-container">
+            <div class="header-top">
+                <div class="header-buttons">
+                    <a href="curiosidade.html" class="curiosity-btn">
+                        <i class="fas fa-question-circle"></i>
+                        <span class="lang-curiosities">CURIOSIDADES</span>
+                    </a>
+                    <a href="extra.html" class="extra-btn">
+                        <i class="fas fa-plus-circle"></i>
+                        <span class="lang-extra">EXTRA</span>
+                    </a>
+                </div>
+                <div style="width: 130px;"></div> <!-- Espaçador para centralização -->
+            </div>
+            <div class="header-content">
+                <div class="logo-title-container">
+                    <img src="imagens/logo.png" alt="Bread of Minecraft Logo" class="logo-real" loading="eager">
+                    <h1 class="site-title lang-title">BREAD OF MINECRAFT</h1>
+                </div>
+                <p class="site-subtitle lang-subtitle">Artefatos das Entidades Primordiais - Itens Únicos para Minecraft</p>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Seção das Entidades -->
+    <section class="entities-section" aria-labelledby="entidades-title">
+        <div class="mc-container">
+            <h2 class="section-title lang-entities-title" id="entidades-title">ENTIDADES PRIMORDIAIS</h2>
+            <div class="entities-grid">
+                <div class="entity-card sangue">
+                    <div class="entity-icon"><i class="fas fa-tint" aria-hidden="true"></i></div>
+                    <h3 class="entity-title lang-blood-title">SANGUE</h3>
+                    <p class="entity-desc lang-blood-desc">Entidade do Sentimento. Busca intensidade: dor, obsessão, paixão, amor, fome, ódio.</p>
+                </div>
+                
+                <div class="entity-card energia">
+                    <div class="entity-icon"><i class="fas fa-bolt" aria-hidden="true"></i></div>
+                    <h3 class="entity-title lang-energy-title">ENERGIA</h3>
+                    <p class="entity-desc lang-energy-desc">Entidade do Caos. Tudo que não pode ser explicado, o intangível, a anarquia.</p>
+                </div>
+                
+                <div class="entity-card conhecimento">
+                    <div class="entity-icon"><i class="fas fa-eye" aria-hidden="true"></i></div>
+                    <h3 class="entity-title lang-knowledge-title">CONHECIMENTO</h3>
+                    <p class="entity-desc lang-knowledge-desc">Entidade da Consciência. Descobrir, aprender, conhecer, decifrar.</p>
+                </div>
+                
+                <div class="entity-card morte">
+                    <div class="entity-icon"><i class="fas fa-skull" aria-hidden="true"></i></div>
+                    <h3 class="entity-title lang-death-title">MORTE</h3>
+                    <p class="entity-desc lang-death-desc">Entidade do Tempo. Busca os momentos vivenciados, distorcendo a percepção da existência.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Seção dos Itens -->
+    <section class="items-section" aria-labelledby="artefatos-title">
+        <div class="mc-container">
+            <h2 class="section-title lang-artifacts-title" id="artefatos-title">ARTEFATOS DAS ENTIDADES</h2>
+            <div class="items-grid" id="itemsGrid" role="list" aria-label="Lista de artefatos">
+                <!-- Itens serão inseridos aqui pelo JavaScript -->
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer class="mc-footer" aria-label="Rodapé">
+        <div class="mc-container">
+            <div class="footer-logo lang-footer-logo">BREAD OF MINECRAFT</div>
+            <p class="footer-text lang-footer-text">Este é um projeto demonstrativo de itens únicos para Minecraft. Todos os artefatos possuem mecânicas complexas e riscos associados ao seu uso. Explore com cautela e esteja preparado para as consequências.</p>
+            <p class="copyright lang-copyright">
+                &copy; 2023 Bread of Minecraft. Projeto demonstrativo para Minecraft. Todos os direitos reservados.
+            </p>
+        </div>
+    </footer>
+    
+    <!-- Modal Minecraft -->
+    <div class="mc-modal" id="itemModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
+        <div class="mc-modal-content">
+            <div class="modal-header">
+                <div class="item-header">
+                    <div class="item-icon" id="modalIcon" aria-hidden="true">
+                        <i class="fas fa-book"></i>
+                    </div>
+                    <div>
+                        <h2 class="item-title" id="modalTitle">Espinhos Carmesin</h2>
+                        <span class="item-type" id="modalType">Livro Maldito</span>
+                    </div>
+                </div>
+                <button class="modal-close" id="modalClose" aria-label="Fechar modal">&times;</button>
+            </div>
+            
+            <div class="modal-body">
+                <div class="modal-left">
+                    <img src="" alt="" class="modal-image" id="modalImage">
+                    
+                    <div class="modal-stats">
+                        <h3 class="modal-section-title lang-modal-stats">ESTATÍSTICAS DO ITEM</h3>
+                        <div class="modal-stats-grid" id="modalStats" role="list">
+                            <!-- Estatísticas serão inseridas aqui pelo JavaScript -->
+                        </div>
+                    </div>
+                    
+                    <div class="modal-lore" id="modalLore">
+                        "O Sangue é a entidade do sentimento. Ele busca a intensidade: dor, obsessão, paixão, amor, fome, ódio - tudo que envolve sentir uma emoção extrema agrada a entidade de Sangue."
+                    </div>
+                </div>
+                
+                <div class="modal-right">
+                    <div>
+                        <h3 class="modal-section-title lang-modal-details">DESCRIÇÃO DETALHADA</h3>
+                        <p class="item-desc" id="modalDescription">
+                            Um volume sem título encontrado na igreja abandonada de uma pequena vila. A capa pulsa como carne viva e o livro sempre se abre na mesma frase: "tudo começa pelo sangue". Um livro de capa dura com um símbolo de sangue na capa que quando segurado na mão esquerda concede FORÇA 1 continuamente. Ao clicar com o botão direito, o livro se abre para escrita.
+                        </p>
+                    </div>
+                    
+                    <div class="modal-controls">
+                        <h3 class="modal-section-title lang-modal-controls">CONTROLES NO MINECRAFT</h3>
+                        <div id="modalControls" role="list">
+                            <!-- Controles serão inseridos aqui pelo JavaScript -->
+                        </div>
+                    </div>
+                    
+                    <div class="item-tags" id="modalTags" role="list">
+                        <!-- Tags serão inseridas aqui pelo JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ===== CONFIGURAÇÃO DOS ITENS =====
+        const itemsData = [
+            {
+                id: 1,
+                name: "Espinhos Carmesin",
+                type: "Livro Maldito",
+                entity: "sangue",
+                icon: "fas fa-book",
+                image: "imagens/livro.png",
+                description: "Um volume sem título encontrado na igreja abandonada de uma pequena vila. A capa pulsa como carne viva e o livro sempre se abre na mesma frase: 'tudo começa pelo sangue'. Um livro de capa dura com um símbolo de sangue na capa que quando segurado na mão esquerda concede FORÇA 1 continuamente. Ao clicar com o botão direito, o livro se abre para escrita.",
+                lore: "\"O Sangue é a entidade do sentimento. Ele busca a intensidade: dor, obsessão, paixão, amor, fome, ódio - tudo que envolve sentir uma emoção extrema agrada a entidade de Sangue.\"",
+                stats: [
+                    { label: "Tipo", value: "Item de Mão Esquerda", class: "sangue" },
+                    { label: "Efeito", value: "FORÇA I (Contínuo)", class: "sangue" },
+                    { label: "Uso", value: "Clique-direito para escrever", class: "sangue" },
+                    { label: "Dropável", value: "Sim", class: "sangue" },
+                    { label: "Raridade", value: "Único", class: "sangue" },
+                    { label: "Entidade", value: "Sangue", class: "sangue" }
+                ],
+                controls: [
+                    { key: "Mão Esquerda", desc: "Efeito passivo: FORÇA I contínuo" },
+                    { key: "Clique Direito", desc: "Abre o livro para escrita" },
+                    { key: "Q (Soltar)", desc: "Pode ser dropado normalmente" }
+                ],
+                tags: [
+                    { text: "Sangue", class: "tag-sangue" },
+                    { text: "Único", class: "tag-unique" },
+                    { text: "Utilitário", class: "tag-sangue" },
+                    { text: "Passivo", class: "tag-sangue" }
+                ],
+                translations: {
+                    name: { pt: "Espinhos Carmesin", en: "Crimson Thorns" },
+                    type: { pt: "Livro Maldito", en: "Cursed Book" },
+                    description: { pt: "Um volume sem título encontrado na igreja abandonada de uma pequena vila. A capa pulsa como carne viva e o livro sempre se abre na mesma frase: 'tudo começa pelo sangue'. Um livro de capa dura com um símbolo de sangue na capa que quando segurado na mão esquerda concede FORÇA 1 continuamente. Ao clicar com o botão direito, o livro se abre para escrita.", 
+                                en: "An untitled volume found in the abandoned church of a small village. The cover pulsates like living flesh and the book always opens to the same phrase: 'everything begins with blood'. A hardcover book with a blood symbol on the cover that when held in the left hand grants STRENGTH 1 continuously. Right-clicking opens the book for writing." },
+                    lore: { pt: "\"O Sangue é a entidade do sentimento. Ele busca a intensidade: dor, obsessão, paixão, amor, fome, ódio - tudo que envolve sentir uma emoção extrema agrada a entidade de Sangue.\"",
+                           en: "\"Blood is the entity of feeling. It seeks intensity: pain, obsession, passion, love, hunger, hatred - everything that involves feeling an extreme emotion pleases the Blood entity.\"" }
+                }
+            },
+            {
+                id: 2,
+                name: "Cubo de Energia",
+                type: "Artefato Caótico",
+                entity: "energia",
+                icon: "fas fa-cube",
+                image: "imagens/cubo.png",
+                description: "Nascido do próprio Caos e do conceito puro de Energia, este cubo muda de forma a cada segundo, como se estivesse vivo. Quando colocado na mão esquerda, concede VELOCIDADE 1 e HASTE 1. Ao clicar com o botão direito, ele se transforma permanentemente em um cajado — uma mão pálida segura um cubo flutuante na palma. Uma vez transformado, não pode retornar à forma de cubo. Quando clicado com o botão direito, o cajado solta raios com dano padrão do Minecraft.",
+                lore: "\"A Energia é a entidade do caos. Tudo que não pode ser explicado, o intangível, a anarquia. A constante mudança, o calor e o frio, a luz e as trevas. Tudo que envolve a imprevisibilidade e a transformação agrada a entidade de Energia.\"",
+                stats: [
+                    { label: "Tipo", value: "Item de Mão Esquerda", class: "energia" },
+                    { label: "Efeitos", value: "VELOCIDADE I + HASTE I", class: "energia" },
+                    { label: "Transformação", value: "Clique-direito → Cajado", class: "energia" },
+                    { label: "Cajado", value: "Raio (dano 5 corações)", class: "energia" },
+                    { label: "Raridade", value: "Único", class: "energia" },
+                    { label: "Entidade", value: "Energia", class: "energia" }
+                ],
+                controls: [
+                    { key: "Mão Esquerda", desc: "Efeitos passivos: VELOCIDADE I + HASTE I" },
+                    { key: "Clique Direito", desc: "Transforma em Cajado de Energia (permanente)" },
+                    { key: "Clique Direito (Cajado)", desc: "Solta raios (dano 5 corações)" }
+                ],
+                tags: [
+                    { text: "Energia", class: "tag-energia" },
+                    { text: "Único", class: "tag-unique" },
+                    { text: "Transformação", class: "tag-energia" },
+                    { text: "Arma", class: "tag-energia" }
+                ],
+                translations: {
+                    name: { pt: "Cubo de Energia", en: "Energy Cube" },
+                    type: { pt: "Artefato Caótico", en: "Chaotic Artifact" },
+                    description: { pt: "Nascido do próprio Caos e do conceito puro de Energia, este cubo muda de forma a cada segundo, como se estivesse vivo. Quando colocado na mão esquerda, concede VELOCIDADE 1 e HASTE 1. Ao clicar com o botão direito, ele se transforma permanentemente em um cajado — uma mão pálida segura um cubo flutuante na palma. Uma vez transformado, não pode retornar à forma de cubo. Quando clicado com o botão direito, o cajado solta raios com dano padrão do Minecraft.",
+                                en: "Born from Chaos itself and the pure concept of Energy, this cube changes shape every second, as if alive. When placed in the left hand, it grants SPEED 1 and HASTE 1. When right-clicked, it permanently transforms into a staff - a pale hand holding a floating cube in its palm. Once transformed, it cannot return to cube form. When right-clicked, the staff shoots lightning with standard Minecraft damage." },
+                    lore: { pt: "\"A Energia é a entidade do caos. Tudo que não pode ser explicado, o intangível, a anarquia. A constante mudança, o calor e o frio, a luz e as trevas. Tudo que envolve a imprevisibilidade e a transformação agrada a entidade de Energia.\"",
+                           en: "\"Energy is the entity of chaos. Everything that cannot be explained, the intangible, anarchy. Constant change, heat and cold, light and darkness. Everything that involves unpredictability and transformation pleases the Energy entity.\"" }
+                }
+            },
+            {
+                id: 3,
+                name: "Câmera Fotográfica",
+                type: "Artefato do Conhecimento",
+                entity: "conhecimento",
+                icon: "fas fa-camera",
+                image: "imagens/camera.jpeg",
+                description: "Forjada do próprio conceito de Conhecimento, este item tem apenas o design de câmera fotográfica. Sua verdadeira função é invocar uma criatura do chão e paralisar todos os mobs ao redor quando clicado com o botão direito. No entanto, o Conhecimento exige um preço: ao usar, você recebe o efeito de FRAQUEZA por 2 minutos. É um item craftável, mas de uso único - consome-se após o uso.",
+                lore: "\"O Conhecimento é a entidade da consciência. Descobrir, aprender, conhecer, decifrar. Ter a própria percepção do Outro Lado e suas entidades agrada o elemento de Conhecimento.\"",
+                stats: [
+                    { label: "Tipo", value: "Item de Mão/Direito", class: "conhecimento" },
+                    { label: "Efeito", value: "Invoca criatura + Paralisa mobs", class: "conhecimento" },
+                    { label: "Custo", value: "FRAQUEZA (2 minutos)", class: "conhecimento" },
+                    { label: "Craftável", value: "Sim", class: "conhecimento" },
+                    { label: "Uso", value: "Único (consumível)", class: "conhecimento" },
+                    { label: "Entidade", value: "Conhecimento", class: "conhecimento" }
+                ],
+                controls: [
+                    { key: "Clique Direito", desc: "Invoca criatura e paralisa mobs em volta" },
+                    { key: "Efeito", desc: "Aplica FRAQUEZA por 2 minutos" },
+                    { key: "Uso", desc: "Consome-se após uso (item único)" }
+                ],
+                tags: [
+                    { text: "Conhecimento", class: "tag-conhecimento" },
+                    { text: "Consumível", class: "tag-conhecimento" },
+                    { text: "Craftável", class: "tag-conhecimento" },
+                    { text: "Utilitário", class: "tag-conhecimento" }
+                ],
+                translations: {
+                    name: { pt: "Câmera Fotográfica", en: "Photographic Camera" },
+                    type: { pt: "Artefato do Conhecimento", en: "Knowledge Artifact" },
+                    description: { pt: "Forjada do próprio conceito de Conhecimento, este item tem apenas o design de câmera fotográfica. Sua verdadeira função é invocar uma criatura do chão e paralisar todos os mobs ao redor quando clicado com o botão direito. No entanto, o Conhecimento exige um preço: ao usar, você recebe o efeito de FRAQUEZA por 2 minutos. É um item craftável, mas de uso único - consome-se após o uso.",
+                                en: "Forged from the very concept of Knowledge, this item only has the design of a photographic camera. Its true function is to summon a creature from the ground and paralyze all nearby mobs when right-clicked. However, Knowledge demands a price: when used, you receive the WEAKNESS effect for 2 minutes. It's a craftable item, but single-use - it's consumed after use." },
+                    lore: { pt: "\"O Conhecimento é a entidade da consciência. Descobrir, aprender, conhecer, decifrar. Ter a própria percepção do Outro Lado e suas entidades agrada o elemento de Conhecimento.\"",
+                           en: "\"Knowledge is the entity of consciousness. To discover, learn, know, decipher. Having one's own perception of the Other Side and its entities pleases the Knowledge element.\"" }
+                }
+            },
+            {
+                id: 4,
+                name: "Máscara de Morte",
+                type: "Artefato da Morte",
+                entity: "morte",
+                icon: "fas fa-theater-masks",
+                image: "imagens/mascara.png",
+                description: "Esculpida do próprio conceito de Morte, esta máscara não é um artefato — é um acordo esperando um rosto. Ao colocá-la, ela se prende e só será removida após cumprir a ordem 'MATE TODOS' em 24 horas. O tempo restante é mostrado na descrição do item. Se falhar, perde uma vida no hardcore. Enquanto usada, concede FORÇA 1 e uma clava. Após cumprir a missão, a máscara torna-se controlável e pode ser equipada/removida livremente.",
+                lore: "\"A Morte é a entidade do tempo. Ela busca os momentos vivenciados, distorcendo a percepção egóica da existência de cada indivíduo para seu próprio agrado.\"",
+                stats: [
+                    { label: "Tipo", value: "Capacete (Equipável)", class: "morte" },
+                    { label: "Efeito", value: "FORÇA I + Clava", class: "morte" },
+                    { label: "Missão", value: "'MATE TODOS' em 24h", class: "morte" },
+                    { label: "Falha", value: "Perde 1 vida Hardcore", class: "morte" },
+                    { label: "Sucesso", value: "Torna-se item permanente", class: "morte" },
+                    { label: "Entidade", value: "Morte", class: "morte" }
+                ],
+                controls: [
+                    { key: "Equipar", desc: "Ativa missão: MATE TODOS (24h)" },
+                    { key: "Missão Ativa", desc: "FORÇA I + Clava aparecem automaticamente" },
+                    { key: "Missão Concluída", desc: "Máscara torna-se controlável" },
+                    { key: "Tempo", desc: "Mostrado na descrição do item" }
+                ],
+                tags: [
+                    { text: "Morte", class: "tag-morte" },
+                    { text: "Único", class: "tag-unique" },
+                    { text: "Missão", class: "tag-morte" },
+                    { text: "Hardcore", class: "tag-danger" }
+                ],
+                translations: {
+                    name: { pt: "Máscara de Morte", en: "Death Mask" },
+                    type: { pt: "Artefato da Morte", en: "Death Artifact" },
+                    description: { pt: "Esculpida do próprio conceito de Morte, esta máscara não é um artefato — é um acordo esperando um rosto. Ao colocá-la, ela se prende e só será removida após cumprir a ordem 'MATE TODOS' em 24 horas. O tempo restante é mostrado na descrição do item. Se falhar, perde uma vida no hardcore. Enquanto usada, concede FORÇA 1 e uma clava. Após cumprir a missão, a máscara torna-se controlável e pode ser equipada/removida livremente.",
+                                en: "Carved from the very concept of Death, this mask is not an artifact - it's an agreement waiting for a face. When worn, it attaches and will only be removed after fulfilling the 'KILL ALL' order within 24 hours. The remaining time is shown in the item description. If it fails, you lose one life in hardcore. While worn, it grants STRENGTH 1 and a club. After completing the mission, the mask becomes controllable and can be equipped/removed freely." },
+                    lore: { pt: "\"A Morte é a entidade do tempo. Ela busca os momentos vivenciados, distorcendo a percepção egóica da existência de cada indivíduo para seu próprio agrado.\"",
+                           en: "\"Death is the entity of time. It seeks lived moments, distorting the egoic perception of each individual's existence for its own pleasure.\"" }
+                }
+            }
+        ];
+
+        // ===== SISTEMA DE TRADUÇÃO =====
+        const translations = {
+            pt: {
+                // Botão de idioma
+                languageText: "English",
+                
+                // Header
+                curiosities: "CURIOSIDADES",
+                extra: "EXTRA",
+                title: "BREAD OF MINECRAFT",
+                subtitle: "Artefatos das Entidades Primordiais - Itens Únicos para Minecraft",
+                
+                // Seção Entidades
+                entitiesTitle: "ENTIDADES PRIMORDIAIS",
+                bloodTitle: "SANGUE",
+                bloodDesc: "Entidade do Sentimento. Busca intensidade: dor, obsessão, paixão, amor, fome, ódio.",
+                energyTitle: "ENERGIA",
+                energyDesc: "Entidade do Caos. Tudo que não pode ser explicado, o intangível, a anarquia.",
+                knowledgeTitle: "CONHECIMENTO",
+                knowledgeDesc: "Entidade da Consciência. Descobrir, aprender, conhecer, decifrar.",
+                deathTitle: "MORTE",
+                deathDesc: "Entidade do Tempo. Busca os momentos vivenciados, distorcendo a percepção da existência.",
+                
+                // Seção Artefatos
+                artifactsTitle: "ARTEFATOS DAS ENTIDADES",
+                
+                // Modal
+                modalStats: "ESTATÍSTICAS DO ITEM",
+                modalDetails: "DESCRIÇÃO DETALHADA",
+                modalControls: "CONTROLES NO MINECRAFT",
+                
+                // Footer
+                footerLogo: "BREAD OF MINECRAFT",
+                footerText: "Este é um projeto demonstrativo de itens únicos para Minecraft. Todos os artefatos possuem mecânicas complexas e riscos associados ao seu uso. Explore com cautela e esteja preparado para as consequências.",
+                copyright: "&copy; 2023 Bread of Minecraft. Projeto demonstrativo para Minecraft. Todos os direitos reservados."
+            },
+            
+            en: {
+                // Botão de idioma
+                languageText: "Português",
+                
+                // Header
+                curiosities: "CURIOSITIES",
+                extra: "EXTRA",
+                title: "BREAD OF MINECRAFT",
+                subtitle: "Primordial Entities Artifacts - Unique Items for Minecraft",
+                
+                // Seção Entidades
+                entitiesTitle: "PRIMORDIAL ENTITIES",
+                bloodTitle: "BLOOD",
+                bloodDesc: "Entity of Feeling. Seeks intensity: pain, obsession, passion, love, hunger, hatred.",
+                energyTitle: "ENERGY",
+                energyDesc: "Entity of Chaos. Everything that cannot be explained, the intangible, anarchy.",
+                knowledgeTitle: "KNOWLEDGE",
+                knowledgeDesc: "Entity of Consciousness. To discover, learn, know, decipher.",
+                deathTitle: "DEATH",
+                deathDesc: "Entity of Time. Seeks lived moments, distorting the perception of existence.",
+                
+                // Seção Artefatos
+                artifactsTitle: "ENTITIES ARTIFACTS",
+                
+                // Modal
+                modalStats: "ITEM STATISTICS",
+                modalDetails: "DETAILED DESCRIPTION",
+                modalControls: "MINECRAFT CONTROLS",
+                
+                // Footer
+                footerLogo: "BREAD OF MINECRAFT",
+                footerText: "This is a demonstration project of unique items for Minecraft. All artifacts have complex mechanics and risks associated with their use. Explore with caution and be prepared for the consequences.",
+                copyright: "&copy; 2023 Bread of Minecraft. Demonstration project for Minecraft. All rights reserved."
+            }
+        };
+
+        // Estado do idioma
+        let currentLang = 'pt';
+        const savedLang = localStorage.getItem('breadOfMinecraftLang');
+        if (savedLang) {
+            currentLang = savedLang;
+        }
+
+        // Função para aplicar tradução
+        function applyTranslation(lang) {
+            const trans = translations[lang];
+            
+            // Botão de idioma
+            document.getElementById('languageText').textContent = trans.languageText;
+            
+            // Header
+            document.querySelectorAll('.lang-curiosities').forEach(el => el.textContent = trans.curiosities);
+            document.querySelectorAll('.lang-extra').forEach(el => el.textContent = trans.extra);
+            document.querySelectorAll('.lang-title').forEach(el => el.textContent = trans.title);
+            document.querySelectorAll('.lang-subtitle').forEach(el => el.textContent = trans.subtitle);
+            
+            // Seção Entidades
+            document.querySelectorAll('.lang-entities-title').forEach(el => el.textContent = trans.entitiesTitle);
+            document.querySelectorAll('.lang-blood-title').forEach(el => el.textContent = trans.bloodTitle);
+            document.querySelectorAll('.lang-blood-desc').forEach(el => el.textContent = trans.bloodDesc);
+            document.querySelectorAll('.lang-energy-title').forEach(el => el.textContent = trans.energyTitle);
+            document.querySelectorAll('.lang-energy-desc').forEach(el => el.textContent = trans.energyDesc);
+            document.querySelectorAll('.lang-knowledge-title').forEach(el => el.textContent = trans.knowledgeTitle);
+            document.querySelectorAll('.lang-knowledge-desc').forEach(el => el.textContent = trans.knowledgeDesc);
+            document.querySelectorAll('.lang-death-title').forEach(el => el.textContent = trans.deathTitle);
+            document.querySelectorAll('.lang-death-desc').forEach(el => el.textContent = trans.deathDesc);
+            
+            // Seção Artefatos
+            document.querySelectorAll('.lang-artifacts-title').forEach(el => el.textContent = trans.artifactsTitle);
+            
+            // Modal
+            document.querySelectorAll('.lang-modal-stats').forEach(el => el.textContent = trans.modalStats);
+            document.querySelectorAll('.lang-modal-details').forEach(el => el.textContent = trans.modalDetails);
+            document.querySelectorAll('.lang-modal-controls').forEach(el => el.textContent = trans.modalControls);
+            
+            // Footer
+            document.querySelectorAll('.lang-footer-logo').forEach(el => el.textContent = trans.footerLogo);
+            document.querySelectorAll('.lang-footer-text').forEach(el => el.textContent = trans.footerText);
+            document.querySelectorAll('.lang-copyright').forEach(el => el.innerHTML = trans.copyright);
+            
+            // Atualizar idioma atual e salvar
+            currentLang = lang;
+            localStorage.setItem('breadOfMinecraftLang', lang);
+            
+            // Atualizar atributo lang do HTML
+            document.documentElement.lang = lang === 'pt' ? 'pt-br' : 'en';
+            
+            // Atualizar nomes e descrições dos itens se o modal estiver aberto
+            updateModalTranslations(lang);
+            
+            // Atualizar cards dos itens
+            updateItemCards(lang);
+        }
+
+        // Atualizar tradução dos cards dos itens
+        function updateItemCards(lang) {
+            document.querySelectorAll('.mc-item-card').forEach(card => {
+                const itemId = parseInt(card.getAttribute('data-id'));
+                const item = itemsData.find(i => i.id === itemId);
+                if (item && item.translations) {
+                    const title = card.querySelector('.item-title');
+                    const type = card.querySelector('.item-type');
+                    const desc = card.querySelector('.item-desc');
+                    
+                    if (title) title.textContent = item.translations.name[lang];
+                    if (type) type.textContent = item.translations.type[lang];
+                    if (desc) desc.textContent = item.translations.description[lang].substring(0, 120) + '...';
+                }
+            });
+        }
+
+        // Atualizar tradução do modal se estiver aberto
+        function updateModalTranslations(lang) {
+            const modal = document.getElementById('itemModal');
+            if (modal.classList.contains('active')) {
+                const modalTitle = document.getElementById('modalTitle');
+                const modalType = document.getElementById('modalType');
+                const modalDescription = document.getElementById('modalDescription');
+                const modalLore = document.getElementById('modalLore');
+                
+                // Encontrar o item atual no modal
+                const currentItemName = modalTitle.textContent;
+                const item = itemsData.find(i => 
+                    i.translations.name.pt === currentItemName || 
+                    i.translations.name.en === currentItemName
+                );
+                
+                if (item && item.translations) {
+                    modalTitle.textContent = item.translations.name[lang];
+                    modalType.textContent = item.translations.type[lang];
+                    modalDescription.textContent = item.translations.description[lang];
+                    modalLore.textContent = item.translations.lore[lang];
+                }
+            }
+        }
+
+        // ===== ELEMENTOS DOM =====
+        const dom = {
+            itemsGrid: document.getElementById('itemsGrid'),
+            itemModal: document.getElementById('itemModal'),
+            modalClose: document.getElementById('modalClose'),
+            modalTitle: document.getElementById('modalTitle'),
+            modalType: document.getElementById('modalType'),
+            modalIcon: document.getElementById('modalIcon'),
+            modalImage: document.getElementById('modalImage'),
+            modalDescription: document.getElementById('modalDescription'),
+            modalLore: document.getElementById('modalLore'),
+            modalStats: document.getElementById('modalStats'),
+            modalControls: document.getElementById('modalControls'),
+            modalTags: document.getElementById('modalTags'),
+            body: document.body
+        };
+
+        // ===== UTILITÁRIOS =====
+        const utils = {
+            createElement: (tag, classes = '', content = '') => {
+                const element = document.createElement(tag);
+                if (classes) element.className = classes;
+                if (content) element.innerHTML = content;
+                return element;
+            },
+            
+            safeImage: (imgElement, src) => {
+                imgElement.src = src;
+                imgElement.onerror = () => {
+                    imgElement.src = 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzAwIiBoZWlnaHQ9IjIwMCIgdmlld0JveD0iMCAwIDMwMCAyMDAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHJlY3Qgd2lkdGg9IjMwMCIgaGVpZ2h0PSIyMDAiIGZpbGw9IiMyMjIiLz48dGV4dCB4PSI1MCUiIHk9IjUwJSIgZm9udC1mYW1pbHk9Ik1pbmVjcmFmdCIgZm9udC1zaXplPSIxNCIgZmlsbD0iI2FhYSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+SW1hZ2VtIG5vdCBmb3VuZDwvdGV4dD48L3N2Zz4=';
+                    imgElement.alt = 'Imagem não disponível';
+                };
+            }
+        };
+
+        // ===== RENDERIZAÇÃO DOS ITENS =====
+        function renderItemsGrid() {
+            dom.itemsGrid.innerHTML = '';
+            
+            itemsData.forEach(item => {
+                const itemCard = utils.createElement('article', `mc-item-card ${item.entity}`, '');
+                itemCard.setAttribute('data-id', item.id);
+                itemCard.setAttribute('role', 'listitem');
+                itemCard.setAttribute('tabindex', '0');
+                itemCard.setAttribute('aria-label', `${item.translations.name[currentLang]} - ${item.translations.type[currentLang]}`);
+                
+                // Criar estrutura do card
+                const img = utils.createElement('img', 'item-image', '');
+                img.alt = item.translations.name[currentLang];
+                utils.safeImage(img, item.image);
+                
+                const contentDiv = utils.createElement('div', 'item-content', `
+                    <div class="item-header">
+                        <div class="item-icon">
+                            <i class="${item.icon}" aria-hidden="true"></i>
+                        </div>
+                        <h3 class="item-title">${item.translations.name[currentLang]}</h3>
+                    </div>
+                    <span class="item-type">${item.translations.type[currentLang]}</span>
+                    <p class="item-desc">${item.translations.description[currentLang].substring(0, 120)}...</p>
+                    <div class="item-tags">
+                        ${item.tags.map(tag => 
+                            `<span class="mc-tag ${tag.class}" aria-label="${tag.text}">${tag.text}</span>`
+                        ).join('')}
+                    </div>
+                `);
+                
+                itemCard.appendChild(img);
+                itemCard.appendChild(contentDiv);
+                
+                // Event listeners
+                itemCard.addEventListener('click', () => openItemModal(item.id));
+                itemCard.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        openItemModal(item.id);
+                    }
+                });
+                
+                dom.itemsGrid.appendChild(itemCard);
+            });
+        }
+
+        // ===== MODAL FUNCTIONS =====
+        function openItemModal(itemId) {
+            const item = itemsData.find(i => i.id === itemId);
+            if (!item) return;
+            
+            // Atualizar conteúdo
+            dom.modalTitle.textContent = item.translations.name[currentLang];
+            dom.modalType.textContent = item.translations.type[currentLang];
+            dom.modalIcon.innerHTML = `<i class="${item.icon}"></i>`;
+            dom.modalIcon.className = `item-icon`;
+            utils.safeImage(dom.modalImage, item.image);
+            dom.modalImage.alt = item.translations.name[currentLang];
+            dom.modalDescription.textContent = item.translations.description[currentLang];
+            dom.modalLore.textContent = item.translations.lore[currentLang];
+            
+            // Atualizar estatísticas
+            dom.modalStats.innerHTML = '';
+            item.stats.forEach(stat => {
+                const statBox = utils.createElement('div', `mc-stat-box ${stat.class}`, `
+                    <div class="stat-label">${stat.label}</div>
+                    <div class="stat-value">${stat.value}</div>
+                `);
+                dom.modalStats.appendChild(statBox);
+            });
+            
+            // Atualizar controles
+            dom.modalControls.innerHTML = '';
+            item.controls.forEach(control => {
+                const controlItem = utils.createElement('div', 'mc-control-item', `
+                    <div class="control-key">${control.key}</div>
+                    <div class="control-desc">${control.desc}</div>
+                `);
+                dom.modalControls.appendChild(controlItem);
+            });
+            
+            // Atualizar tags
+            dom.modalTags.innerHTML = '';
+            item.tags.forEach(tag => {
+                const tagElement = utils.createElement('span', `mc-tag ${tag.class}`, tag.text);
+                tagElement.setAttribute('aria-label', tag.text);
+                dom.modalTags.appendChild(tagElement);
+            });
+            
+            // Mostrar modal
+            dom.itemModal.classList.add('active');
+            dom.itemModal.setAttribute('aria-hidden', 'false');
+            dom.body.style.overflow = 'hidden';
+            
+            // Focar no botão de fechar para acessibilidade
+            setTimeout(() => dom.modalClose.focus(), 100);
+        }
+
+        function closeModal() {
+            dom.itemModal.classList.remove('active');
+            dom.itemModal.setAttribute('aria-hidden', 'true');
+            dom.body.style.overflow = 'auto';
+            
+            // Retornar foco para o item que abriu o modal
+            const activeItem = document.querySelector(`.mc-item-card[data-id="${itemsData.find(i => i.translations.name[currentLang] === dom.modalTitle.textContent)?.id}"]`);
+            if (activeItem) setTimeout(() => activeItem.focus(), 100);
+        }
+
+        // ===== EVENT LISTENERS =====
+        function setupEventListeners() {
+            // Botão de tradução
+            document.getElementById('languageToggle').addEventListener('click', function() {
+                const newLang = currentLang === 'pt' ? 'en' : 'pt';
+                applyTranslation(newLang);
+            });
+            
+            // Fechar modal
+            dom.modalClose.addEventListener('click', closeModal);
+            
+            // Fechar modal clicando fora
+            dom.itemModal.addEventListener('click', (e) => {
+                if (e.target === dom.itemModal) closeModal();
+            });
+            
+            // Fechar com Escape
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && dom.itemModal.classList.contains('active')) {
+                    closeModal();
+                }
+            });
+            
+            // Prevenir fechamento ao clicar dentro do modal
+            dom.itemModal.querySelector('.mc-modal-content').addEventListener('click', (e) => {
+                e.stopPropagation();
+            });
+        }
+
+        // ===== INICIALIZAÇÃO =====
+        function init() {
+            // Aplicar tradução inicial
+            if (savedLang) {
+                applyTranslation(savedLang);
+            } else {
+                applyTranslation('pt');
+            }
+            
+            renderItemsGrid();
+            setupEventListeners();
+            
+            // Adicionar loading inicial
+            document.body.classList.add('loading');
+            setTimeout(() => {
+                document.body.classList.remove('loading');
+            }, 500);
+        }
+
+        // Iniciar quando o DOM estiver pronto
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', init);
+        } else {
+            init();
+        }
+
+        // ===== OTIMIZAÇÕES ADICIONAIS =====
+        // Pré-carregar imagens importantes
+        window.addEventListener('load', () => {
+            const preloadImages = [
+                'imagens/logo.png',
+                'imagens/livro.png',
+                'imagens/cubo.png',
+                'imagens/camera.jpeg',
+                'imagens/mascara.png',
+                'imagens/fundo.jpeg'
+            ];
+            
+            preloadImages.forEach(src => {
+                const img = new Image();
+                img.src = src;
+            });
+        });
+    </script>
+</body>
+</html>
