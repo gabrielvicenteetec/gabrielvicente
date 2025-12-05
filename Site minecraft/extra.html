@@ -1,0 +1,1334 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bread of Minecraft - Conteúdo Extra</title>
+    <!-- Favicon -->
+    <link rel="icon" href="imagens/logo.png" type="image/png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* ===== VARIÁVEIS E RESET ===== */
+        :root {
+            --mc-dark: #2d2d2d;
+            --mc-darker: #1a1a1a;
+            --mc-green: #55aa55;
+            --mc-red: #aa0000;
+            --mc-blue: #5555ff;
+            --mc-purple: #aa00aa;
+            --mc-yellow: #ffaa00;
+            --mc-gray: #aaaaaa;
+            --mc-light: #f5f5f5;
+            --mc-border: #555555;
+            --mc-shadow: rgba(0, 0, 0, 0.7);
+            
+            --border-sangue: #aa0000;
+            --border-energia: #55aa55;
+            --border-conhecimento: #5555ff;
+            --border-morte: #555555;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        /* ===== TIPOGRAFIA ===== */
+        @font-face {
+            font-family: 'Minecraft';
+            src: url('https://fonts.cdnfonts.com/s/14550/Minecraft.woff') format('woff');
+            font-display: swap;
+        }
+        
+        body {
+            background-color: var(--mc-darker);
+            color: var(--mc-light);
+            font-family: 'Minecraft', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        /* ===== LAYOUT CONTAINER ===== */
+        .mc-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            width: 100%;
+        }
+        
+        /* ===== HEADER ===== */
+        .mc-header {
+            background: 
+                linear-gradient(to bottom, rgba(0, 0, 0, 0.7) 0%, rgba(26, 26, 26, 0.8) 100%),
+                url('imagens/fundo2.jpg') center/cover no-repeat;
+            padding: 25px 0;
+            border-bottom: 8px solid var(--mc-border);
+            position: relative;
+            box-shadow: 0 4px 20px var(--mc-shadow);
+            min-height: 250px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .mc-header::after {
+            content: "";
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, 
+                var(--mc-red) 0%, 
+                var(--mc-green) 25%, 
+                var(--mc-blue) 50%, 
+                var(--mc-border) 75%, 
+                var(--mc-yellow) 100%);
+            z-index: 1;
+        }
+        
+        .header-bg-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, rgba(45, 0, 0, 0.4) 0%, rgba(0, 45, 0, 0.4) 25%, rgba(0, 0, 45, 0.4) 50%, rgba(45, 45, 45, 0.4) 75%, rgba(255, 170, 0, 0.4) 100%);
+            mix-blend-mode: multiply;
+            z-index: 0;
+        }
+        
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 15px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .header-buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .language-switcher {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+        }
+        
+        .lang-btn {
+            background: linear-gradient(145deg, var(--mc-blue), #3333cc);
+            color: white;
+            border: 4px solid #2222aa;
+            padding: 10px 20px;
+            font-family: 'Minecraft', monospace;
+            font-size: 1rem;
+            cursor: pointer;
+            box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.5);
+            text-decoration: none;
+            border-radius: 4px;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            white-space: nowrap;
+            text-align: center;
+            z-index: 1001;
+        }
+        
+        .lang-btn:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.5);
+            background: linear-gradient(145deg, #4444ff, var(--mc-blue));
+        }
+        
+        .curiosity-btn, .extra-btn, .back-btn {
+            background: linear-gradient(145deg, var(--mc-yellow), #cc8800);
+            color: #2d2d2d;
+            border: 4px solid #aa6600;
+            padding: 12px 25px;
+            font-family: 'Minecraft', monospace;
+            font-size: 1.1rem;
+            cursor: pointer;
+            box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.5);
+            text-decoration: none;
+            border-radius: 4px;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            white-space: nowrap;
+            text-align: center;
+        }
+        
+        .extra-btn {
+            background: linear-gradient(145deg, var(--mc-purple), #770077);
+            border-color: #550055;
+            color: white;
+        }
+        
+        .back-btn {
+            background: linear-gradient(145deg, var(--mc-blue), #3333cc);
+            border-color: #2222aa;
+            color: white;
+        }
+        
+        .curiosity-btn:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.5);
+            background: linear-gradient(145deg, #ffcc00, var(--mc-yellow));
+        }
+        
+        .extra-btn:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.5);
+            background: linear-gradient(145deg, #cc00cc, var(--mc-purple));
+        }
+        
+        .back-btn:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.5);
+            background: linear-gradient(145deg, #4444ff, var(--mc-blue));
+        }
+        
+        .header-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+            position: relative;
+            z-index: 2;
+            width: 100%;
+        }
+        
+        .logo-title-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 25px;
+            flex-wrap: wrap;
+            width: 100%;
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        
+        .logo-real {
+            width: 80px;
+            height: 80px;
+            object-fit: contain;
+            filter: drop-shadow(3px 3px 0 #000) brightness(1.1);
+            transition: transform 0.3s ease;
+            background-color: rgba(0, 0, 0, 0.5);
+            border-radius: 8px;
+            padding: 5px;
+            border: 3px solid var(--mc-yellow);
+        }
+        
+        .logo-real:hover {
+            transform: scale(1.05);
+        }
+        
+        .site-title {
+            font-size: clamp(2rem, 5vw, 3.2rem);
+            color: var(--mc-yellow);
+            text-shadow: 
+                3px 3px 0 #000, 
+                5px 5px 0 rgba(170, 170, 0, 0.3);
+            letter-spacing: 2px;
+            text-align: center;
+        }
+        
+        .site-subtitle {
+            font-size: clamp(0.9rem, 2vw, 1.2rem);
+            color: var(--mc-gray);
+            margin-top: 10px;
+            text-shadow: 2px 2px 0 #000;
+            width: 100%;
+            text-align: center;
+            background-color: rgba(0, 0, 0, 0.6);
+            padding: 10px 20px;
+            border-radius: 4px;
+            border: 2px solid var(--mc-border);
+        }
+        
+        /* ===== SEÇÃO PRINCIPAL ===== */
+        .extra-section {
+            padding: 50px 0;
+            background: linear-gradient(180deg, rgba(0,0,0,0.4) 0%, rgba(26,26,26,0.8) 100%);
+            border-bottom: 4px solid var(--mc-border);
+            position: relative;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: clamp(1.8rem, 4vw, 2.5rem);
+            color: var(--mc-yellow);
+            margin-bottom: 40px;
+            text-shadow: 3px 3px 0 #000;
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: "";
+            display: block;
+            width: min(200px, 80%);
+            height: 4px;
+            background: linear-gradient(90deg, transparent, var(--mc-green), transparent);
+            margin: 15px auto 0;
+            box-shadow: 2px 2px 0 #000;
+            border-radius: 2px;
+        }
+        
+        /* ===== CONTEÚDO EXTRA ===== */
+        .extra-content {
+            background: linear-gradient(145deg, rgba(45,45,45,0.9) 0%, rgba(30,30,30,0.9) 100%);
+            border: 4px solid var(--mc-yellow);
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 
+                0 8px 0 rgba(0, 0, 0, 0.5),
+                inset 0 0 20px rgba(255, 170, 0, 0.1);
+            margin-bottom: 30px;
+        }
+        
+        .extra-card {
+            background: linear-gradient(145deg, rgba(0,0,0,0.4) 0%, rgba(20,20,20,0.4) 100%);
+            border: 4px solid;
+            padding: 25px;
+            border-radius: 6px;
+            margin-bottom: 25px;
+            transition: all 0.3s ease;
+        }
+        
+        .extra-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.4);
+        }
+        
+        .extra-card.sangue { 
+            border-color: var(--border-sangue); 
+            background: linear-gradient(145deg, rgba(45,0,0,0.4) 0%, rgba(30,0,0,0.4) 100%);
+        }
+        .extra-card.energia { 
+            border-color: var(--border-energia); 
+            background: linear-gradient(145deg, rgba(0,45,0,0.4) 0%, rgba(0,30,0,0.4) 100%);
+        }
+        .extra-card.conhecimento { 
+            border-color: var(--border-conhecimento); 
+            background: linear-gradient(145deg, rgba(0,0,45,0.4) 0%, rgba(0,0,30,0.4) 100%);
+        }
+        .extra-card.morte { 
+            border-color: var(--border-morte); 
+            background: linear-gradient(145deg, rgba(30,30,30,0.4) 0%, rgba(20,20,20,0.4) 100%);
+        }
+        
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .card-icon {
+            width: 60px;
+            height: 60px;
+            min-width: 60px;
+            background-color: rgba(0, 0, 0, 0.3);
+            border: 3px solid;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            box-shadow: inset 0 0 10px rgba(0,0,0,0.5);
+        }
+        
+        .extra-card.sangue .card-icon { 
+            color: var(--border-sangue); 
+            border-color: var(--border-sangue);
+        }
+        .extra-card.energia .card-icon { 
+            color: var(--border-energia); 
+            border-color: var(--border-energia);
+        }
+        .extra-card.conhecimento .card-icon { 
+            color: var(--border-conhecimento); 
+            border-color: var(--border-conhecimento);
+        }
+        .extra-card.morte .card-icon { 
+            color: var(--border-morte); 
+            border-color: var(--border-morte);
+        }
+        
+        .card-title {
+            font-size: 1.8rem;
+            color: white;
+            text-shadow: 2px 2px 0 #000;
+        }
+        
+        .card-subtitle {
+            color: var(--mc-gray);
+            font-size: 1rem;
+            margin-top: 5px;
+        }
+        
+        .card-content {
+            color: #cccccc;
+            font-size: 1.05rem;
+            line-height: 1.7;
+        }
+        
+        .card-content p {
+            margin-bottom: 15px;
+        }
+        
+        .card-content ul, .card-content ol {
+            padding-left: 20px;
+            margin-bottom: 15px;
+        }
+        
+        .card-content li {
+            margin-bottom: 8px;
+        }
+        
+        /* ===== NOVOS ITENS DE ENERGIA ===== */
+        .new-items-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin: 30px 0;
+        }
+        
+        .new-item-card {
+            background: linear-gradient(145deg, rgba(0,45,0,0.4) 0%, rgba(0,30,0,0.4) 100%);
+            border: 4px solid var(--border-energia);
+            border-radius: 6px;
+            padding: 20px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .new-item-card::before {
+            content: "WIP";
+            position: absolute;
+            top: 10px;
+            right: -30px;
+            background: linear-gradient(145deg, var(--mc-yellow), #cc8800);
+            color: #2d2d2d;
+            padding: 5px 40px;
+            font-family: 'Minecraft', monospace;
+            font-size: 0.9rem;
+            transform: rotate(45deg);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.5);
+            z-index: 1;
+        }
+        
+        .new-item-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.4);
+        }
+        
+        .new-item-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+        
+        .new-item-icon {
+            width: 50px;
+            height: 50px;
+            min-width: 50px;
+            background-color: rgba(0, 0, 0, 0.3);
+            border: 3px solid var(--border-energia);
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: var(--border-energia);
+        }
+        
+        .new-item-title {
+            font-size: 1.4rem;
+            color: white;
+            text-shadow: 2px 2px 0 #000;
+        }
+        
+        .new-item-desc {
+            color: #cccccc;
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+        
+        .wip-note {
+            display: inline-block;
+            background: linear-gradient(145deg, var(--mc-yellow), #cc8800);
+            color: #2d2d2d;
+            padding: 4px 10px;
+            font-family: 'Minecraft', monospace;
+            font-size: 0.8rem;
+            border-radius: 4px;
+            margin-top: 10px;
+            border: 2px solid #aa6600;
+            box-shadow: 2px 2px 0 rgba(0,0,0,0.5);
+        }
+        
+        /* ===== FOOTER ===== */
+        .mc-footer {
+            background: linear-gradient(to top, var(--mc-dark) 0%, #222 100%);
+            padding: 40px 0 30px;
+            border-top: 8px solid var(--mc-border);
+            text-align: center;
+            position: relative;
+        }
+        
+        .mc-footer::before {
+            content: "";
+            position: absolute;
+            top: -8px;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, 
+                var(--mc-yellow) 0%, 
+                var(--mc-border) 25%, 
+                var(--mc-blue) 50%, 
+                var(--mc-green) 75%, 
+                var(--mc-red) 100%);
+        }
+        
+        .footer-logo {
+            font-size: 2rem;
+            color: var(--mc-yellow);
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 0 #000;
+        }
+        
+        .footer-text {
+            color: var(--mc-gray);
+            max-width: 800px;
+            margin: 0 auto 30px;
+            line-height: 1.6;
+            padding: 0 20px;
+        }
+        
+        .copyright {
+            color: #666666;
+            font-size: 0.9rem;
+            border-top: 2px solid var(--mc-border);
+            padding-top: 20px;
+            margin-top: 20px;
+        }
+        
+        /* ===== RESPONSIVIDADE ===== */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .header-top {
+                flex-direction: column;
+                text-align: center;
+                gap: 20px;
+            }
+            
+            .header-buttons {
+                justify-content: center;
+                width: 100%;
+            }
+            
+            .logo-title-container {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .card-header {
+                flex-direction: column;
+                text-align: center;
+                gap: 15px;
+            }
+            
+            .new-items-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .mc-header {
+                min-height: 200px;
+                padding: 15px 0;
+            }
+            
+            .extra-content {
+                padding: 20px;
+            }
+            
+            .language-switcher {
+                top: 10px;
+                right: 10px;
+            }
+            
+            .lang-btn {
+                padding: 8px 15px;
+                font-size: 0.9rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .mc-container {
+                padding: 0 15px;
+            }
+            
+            .header-buttons {
+                flex-direction: column;
+                width: 100%;
+            }
+            
+            .curiosity-btn, .extra-btn, .back-btn {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .mc-header {
+                min-height: 180px;
+            }
+            
+            .new-item-card::before {
+                right: -35px;
+                font-size: 0.8rem;
+                padding: 4px 35px;
+            }
+            
+            .language-switcher {
+                position: absolute;
+                top: 10px;
+                right: 10px;
+            }
+        }
+        
+        /* ===== SCROLLBAR PERSONALIZADA ===== */
+        ::-webkit-scrollbar {
+            width: 12px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: var(--mc-dark);
+            border-left: 2px solid var(--mc-border);
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(to bottom, var(--mc-yellow), var(--mc-green));
+            border: 2px solid var(--mc-border);
+            border-radius: 6px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(to bottom, var(--mc-yellow), var(--mc-blue));
+        }
+        
+        /* ===== UTILITÁRIOS ===== */
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+        
+        .loading {
+            opacity: 0.7;
+            pointer-events: none;
+        }
+        
+        .highlight {
+            color: var(--mc-yellow);
+            font-weight: bold;
+        }
+        
+        .mc-badge {
+            display: inline-block;
+            padding: 4px 10px;
+            background: linear-gradient(145deg, var(--mc-red), #880000);
+            color: white;
+            border: 2px solid #550000;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            margin-right: 8px;
+            margin-bottom: 8px;
+            box-shadow: 2px 2px 0 rgba(0,0,0,0.5);
+        }
+        
+        .lore-text {
+            font-style: italic;
+            color: #aaaacc;
+            padding: 15px;
+            background: rgba(0, 0, 0, 0.3);
+            border-left: 4px solid var(--mc-purple);
+            margin: 15px 0;
+        }
+        
+        .wip-section {
+            text-align: center;
+            margin: 40px 0;
+            padding: 20px;
+            background: linear-gradient(145deg, rgba(255,170,0,0.1) 0%, rgba(255,170,0,0.05) 100%);
+            border: 3px dashed var(--mc-yellow);
+            border-radius: 8px;
+        }
+        
+        .wip-section h3 {
+            color: var(--mc-yellow);
+            margin-bottom: 10px;
+        }
+    </style>
+    <link href="https://fonts.cdnfonts.com/css/minecraft-4" rel="stylesheet">
+</head>
+<body>
+    <!-- Botão de Idioma -->
+    <div class="language-switcher">
+        <button class="lang-btn" id="languageToggle">
+            <i class="fas fa-globe"></i>
+            <span id="languageText">English</span>
+        </button>
+    </div>
+    
+    <!-- Header -->
+    <header class="mc-header" aria-label="Cabeçalho principal">
+        <div class="header-bg-overlay"></div>
+        <div class="mc-container">
+            <div class="header-top">
+                <div class="header-buttons">
+                    <a href="index.html" class="back-btn">
+                        <i class="fas fa-arrow-left"></i>
+                        <span class="lang-back">VOLTAR</span>
+                    </a>
+                    <a href="curiosidade.html" class="curiosity-btn">
+                        <i class="fas fa-question-circle"></i>
+                        <span class="lang-curiosities">CURIOSIDADES</span>
+                    </a>
+                </div>
+                <div style="width: 130px;"></div> <!-- Espaçador para centralização -->
+            </div>
+            <div class="header-content">
+                <div class="logo-title-container">
+                    <img src="imagens/logo.png" alt="Bread of Minecraft Logo" class="logo-real" loading="eager">
+                    <h1 class="site-title lang-title">CONTEÚDO EXTRA</h1>
+                </div>
+                <p class="site-subtitle lang-subtitle">Informações adicionais e artefatos em desenvolvimento</p>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Seção Principal -->
+    <section class="extra-section" aria-labelledby="extra-title">
+        <div class="mc-container">
+            <h2 class="section-title lang-section-title" id="extra-title">INFORMAÇÕES EXPANDIDAS</h2>
+            
+            <div class="extra-content">
+                <div class="extra-card sangue">
+                    <div class="card-header">
+                        <div class="card-icon">
+                            <i class="fas fa-tint"></i>
+                        </div>
+                        <div>
+                            <h3 class="card-title lang-blood-title">Sistema de Sangue</h3>
+                            <p class="card-subtitle lang-blood-subtitle">Mecânica simplificada para datapacks</p>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <p class="lang-blood-p1">No Bread of Minecraft, os artefatos de Sangue possuem uma característica comum: <span class="highlight">absorção de vida</span>. Esta mecânica foi simplificada para ser implementável em datapacks:</p>
+                        <ul class="lang-blood-list1">
+                            <li><span class="highlight">Todos os itens de Sangue</span>: Possuem um efeito de roubo de vida (Life Steal)</li>
+                            <li><span class="highlight">Regeneração ampliada</span>: Cura o jogador além do normal ao atingir inimigos</li>
+                            <li><span class="highlight">Dano de Sangue</span>: Alguns itens aplicam dano extra que não pode ser curado normalmente</li>
+                            <li><span class="highlight">Efeito de Hemorragia</span>: Inimigos continuam a perder vida após serem atingidos</li>
+                        </ul>
+                        <p class="lang-blood-p2">Exemplo prático: Uma espada de Sangue pode ter:</p>
+                        <ul class="lang-blood-list2">
+                            <li>+2 de dano contra criaturas vivas</li>
+                            <li>Rouba 1 coração de vida por ataque</li>
+                            <li>Aplica efeito de sangramento por 5 segundos</li>
+                        </ul>
+                        <p class="lang-blood-p3">Todas essas mecânicas são possíveis usando <span class="highlight">efeitos de poção, atributos customizados e tags NBT</span> disponíveis em datapacks do Minecraft.</p>
+                    </div>
+                </div>
+                
+                <div class="extra-card conhecimento">
+                    <div class="card-header">
+                        <div class="card-icon">
+                            <i class="fas fa-eye"></i>
+                        </div>
+                        <div>
+                            <h3 class="card-title lang-knowledge-title">O Outro Lado</h3>
+                            <p class="card-subtitle lang-knowledge-subtitle">História e mistérios</p>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <div class="lore-text lang-lore1">
+                            "Antes do Overworld, antes do Nether e do End, existia apenas o Outro Lado. Um reino de pura essência onde as Entidades Primordiais nasceram. Quando o universo de Minecraft foi criado, partes do Outro Lado vazaram para nossa realidade, trazendo consigo fragmentos de suas criaturas e artefatos."
+                        </div>
+                        <p class="lang-knowledge-p1">O Outro Lado não é uma dimensão acessível pelos meios convencionais. É um plano de existência pura, onde:</p>
+                        <ul class="lang-knowledge-list1">
+                            <li><span class="highlight">O tempo não é linear</span>: Passado, presente e futuro coexistem</li>
+                            <li><span class="highlight">As leis da física são maleáveis</span>: A realidade se molda à vontade das entidades</li>
+                            <li><span class="highlight">Criaturas impossíveis</span>: Seres que desafiam a compreensão habitam este lugar</li>
+                        </ul>
+                        <p class="lang-knowledge-p2">Alguns artefatos, como a <span class="highlight">Câmera Fotográfica</span>, possuem a capacidade rara de trazer brevemente criaturas do Outro Lado para nosso mundo. Estas invocações são sempre temporárias e instáveis.</p>
+                        
+                        <div class="lore-text lang-lore2">
+                            "Rumores entre os estudiosos falam de uma quinta entidade: o <span class="highlight">Medo</span>. Dizem que ela nasceu das primeiras sombras do Outro Lado, alimentando-se do terror que as outras entidades causavam. Seus artefatos ainda não foram encontrados, mas alguns acreditam que ela está apenas esperando..."
+                        </div>
+                        
+                        <p class="lang-knowledge-p3"><span class="highlight">Atualizações futuras</span> explorarão mais sobre o Outro Lado e introduzirão artefatos da entidade de Medo, cada um focando em mecânicas de susto, paralisia e ilusões.</p>
+                    </div>
+                </div>
+                
+                <div class="extra-card morte">
+                    <div class="card-header">
+                        <div class="card-icon">
+                            <i class="fas fa-skull"></i>
+                        </div>
+                        <div>
+                            <h3 class="card-title lang-death-title">Artefatos da Morte</h3>
+                            <p class="card-subtitle lang-death-subtitle">Mecânicas implementáveis em datapacks</p>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <p class="lang-death-p1">Os artefatos da Morte no Bread of Minecraft focam em mecânicas de <span class="highlight">tempo, sacrifício e consequências</span> que são totalmente implementáveis em datapacks:</p>
+                        
+                        <h4 style="color: var(--mc-yellow); margin: 15px 0 10px 0;" class="lang-death-h4-1">Máscara da Morte (Revisada)</h4>
+                        <p class="lang-death-p2">Versão simplificada para datapack:</p>
+                        <ul class="lang-death-list1">
+                            <li><span class="highlight">Equipar</span>: Ativa uma missão de 24 horas de tempo real</li>
+                            <li><span class="highlight">Missão</span>: Derrotar um número específico de mobs (ex: 50 zumbis)</li>
+                            <li><span class="highlight">Recompensa</span>: Se concluída em 24h, a máscara concede Resistência I permanente</li>
+                            <li><span class="highlight">Falha</span>: Se não concluída, aplica Fraqueza II por 1 hora real</li>
+                            <li><span class="highlight">Implementação</span>: Usando scoreboards para contar kills e time</li>
+                        </ul>
+                        
+                        <h4 style="color: var(--mc-yellow); margin: 15px 0 10px 0;" class="lang-death-h4-2">Relógio do Tempo Perdido (Novo)</h4>
+                        <p class="lang-death-p3">Um artefato que manipula o tempo de forma limitada:</p>
+                        <ul class="lang-death-list2">
+                            <li><span class="highlight">Uso único por dia</span>: Retorna o jogador 30 segundos no tempo</li>
+                            <li><span class="highlight">Custo</span>: Consome 5 níveis de experiência</li>
+                            <li><span class="highlight">Implementação</span>: Salva a posição do jogador a cada 30s e permite retornar</li>
+                        </ul>
+                        
+                        <p class="lang-death-p4">Todas essas mecânicas usam <span class="highlight">sistemas de scoreboard, NBT tags e comandos schedule</span> disponíveis em datapacks.</p>
+                    </div>
+                </div>
+                
+                <div class="extra-card energia">
+                    <div class="card-header">
+                        <div class="card-icon">
+                            <i class="fas fa-bolt"></i>
+                        </div>
+                        <div>
+                            <h3 class="card-title lang-energy-title">Novos Artefatos da Energia (WIP)</h3>
+                            <p class="card-subtitle lang-energy-subtitle">Em desenvolvimento - Implementáveis em datapacks</p>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <p class="lang-energy-p1">Expandindo o arsenal da Energia com novos itens que mantêm o tema de caos e transformação, todos atualmente em desenvolvimento:</p>
+                        
+                        <div class="new-items-grid">
+                            <div class="new-item-card">
+                                <div class="new-item-header">
+                                    <div class="new-item-icon">
+                                        <i class="fas fa-mask"></i>
+                                    </div>
+                                    <h4 class="new-item-title lang-item1-title">Máscara de Energia</h4>
+                                </div>
+                                <p class="new-item-desc lang-item1-desc">Uma máscara que canaliza o caos puro. Quando equipada, concede efeitos aleatórios de velocidade ou lentidão, força ou fraqueza, em ciclos imprevisíveis. O preço do poder instável.</p>
+                                <span class="wip-note lang-wip">EM DESENVOLVIMENTO</span>
+                            </div>
+                            
+                            <div class="new-item-card">
+                                <div class="new-item-header">
+                                    <div class="new-item-icon">
+                                        <i class="fas fa-sword"></i>
+                                    </div>
+                                    <h4 class="new-item-title lang-item2-title">Katana do Caos</h4>
+                                </div>
+                                <p class="new-item-desc lang-item2-desc">Uma lâmina que muda suas propriedades a cada golpe. Dano, efeitos e até o tipo de dano são aleatórios. Nunca sabe-se o que esperar - nem o portador, nem o inimigo.</p>
+                                <span class="wip-note lang-wip">EM DESENVOLVIMENTO</span>
+                            </div>
+                            
+                            <div class="new-item-card">
+                                <div class="new-item-header">
+                                    <div class="new-item-icon">
+                                        <i class="fas fa-cogs"></i>
+                                    </div>
+                                    <h4 class="new-item-title lang-item3-title">Aparelho</h4>
+                                </div>
+                                <p class="new-item-desc lang-item3-desc">Um dispositivo complexo que interage com o ambiente de formas imprevisíveis. Pode criar campos de força, inverter gravidade localmente, ou causar pequenas anomalias temporárias.</p>
+                                <span class="wip-note lang-wip">EM DESENVOLVIMENTO</span>
+                            </div>
+                        </div>
+                        
+                        <p class="lang-energy-p2"><span class="highlight">Status de desenvolvimento</span>: Todos esses itens estão em fase de prototipagem. As mecânicas planejadas incluem:</p>
+                        <ul class="lang-energy-list1">
+                            <li><span class="highlight">Aleatoriedade controlada</span>: Sistemas de RNG usando scoreboards</li>
+                            <li><span class="highlight">Efeitos cíclicos</span>: Alterações periódicas nas propriedades dos itens</li>
+                            <li><span class="highlight">Interação ambiental</span>: Efeitos que modificam o mundo ao redor</li>
+                            <li><span class="highlight">Balanceamento progressivo</span>: Testes contínuos para garantir jogabilidade justa</li>
+                        </ul>
+                        <p class="lang-energy-p3">Cada artefato está sendo projetado para funcionar dentro das limitações dos datapacks do Minecraft, sem necessidade de mods.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="wip-section">
+                <h3 class="lang-wip-title">🚧 CONTEÚDO EM DESENVOLVIMENTO</h3>
+                <p class="lang-wip-p1">Os novos artefatos da Energia estão atualmente em fase de prototipagem e testes.</p>
+                <p class="lang-wip-p2">Previsão de lançamento: Em atualizações futuras do Bread of Minecraft.</p>
+            </div>
+            
+            <div class="extra-content" style="margin-top: 40px;">
+                <h3 style="color: var(--mc-yellow); margin-bottom: 20px; text-align: center;" class="lang-updates-title">PRÓXIMAS ATUALIZAÇÕES</h3>
+                <div style="display: flex; flex-wrap: wrap; gap: 15px; justify-content: center;">
+                    <span class="mc-badge lang-badge1">ARTEFATOS DO MEDO</span>
+                    <span class="mc-badge lang-badge2">SISTEMA DE MISSÕES</span>
+                    <span class="mc-badge lang-badge3">NOVAS CRIATURAS</span>
+                    <span class="mc-badge lang-badge4">DUNGEONS TEMÁTICAS</span>
+                    <span class="mc-badge lang-badge5">MULTIPLAYER</span>
+                    <span class="mc-badge lang-badge6">EVENTOS DINÂMICOS</span>
+                </div>
+                <p style="text-align: center; margin-top: 20px; color: var(--mc-gray);" class="lang-updates-p">
+                    O Bread of Minecraft é desenvolvido pensando na implementação via datapacks. Todos os recursos são 100% compatíveis com Minecraft Vanilla!
+                </p>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer class="mc-footer" aria-label="Rodapé">
+        <div class="mc-container">
+            <div class="footer-logo lang-footer-logo">BREAD OF MINECRAFT</div>
+            <p class="footer-text lang-footer-text">
+                Todo o conteúdo do Bread of Minecraft é projetado para ser implementado via datapacks do Minecraft Vanilla.
+                <br><br>
+                <span style="color: var(--mc-yellow);" class="lang-footer-note">Nota de desenvolvimento</span>: Itens marcados como WIP (Work in Progress) estão em fase de prototipagem e sujeitos a alterações.
+            </p>
+            <p class="copyright lang-copyright">
+                &copy; 2023 Bread of Minecraft. Todos os sistemas são implementáveis via datapacks do Minecraft 1.20+.
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Sistema de tradução
+        const translations = {
+            pt: {
+                // Botão de idioma
+                languageText: "English",
+                
+                // Header
+                back: "VOLTAR",
+                curiosities: "CURIOSIDADES",
+                title: "CONTEÚDO EXTRA",
+                subtitle: "Informações adicionais e artefatos em desenvolvimento",
+                
+                // Título da seção
+                sectionTitle: "INFORMAÇÕES EXPANDIDAS",
+                
+                // Sistema de Sangue
+                bloodTitle: "Sistema de Sangue",
+                bloodSubtitle: "Mecânica simplificada para datapacks",
+                bloodP1: "No Bread of Minecraft, os artefatos de Sangue possuem uma característica comum: <span class=\"highlight\">absorção de vida</span>. Esta mecânica foi simplificada para ser implementável em datapacks:",
+                bloodList1: [
+                    "<span class=\"highlight\">Todos os itens de Sangue</span>: Possuem um efeito de roubo de vida (Life Steal)",
+                    "<span class=\"highlight\">Regeneração ampliada</span>: Cura o jogador além do normal ao atingir inimigos",
+                    "<span class=\"highlight\">Dano de Sangue</span>: Alguns itens aplicam dano extra que não pode ser curado normalmente",
+                    "<span class=\"highlight\">Efeito de Hemorragia</span>: Inimigos continuam a perder vida após serem atingidos"
+                ],
+                bloodP2: "Exemplo prático: Uma espada de Sangue pode ter:",
+                bloodList2: [
+                    "+2 de dano contra criaturas vivas",
+                    "Rouba 1 coração de vida por ataque",
+                    "Aplica efeito de sangramento por 5 segundos"
+                ],
+                bloodP3: "Todas essas mecânicas são possíveis usando <span class=\"highlight\">efeitos de poção, atributos customizados e tags NBT</span> disponíveis em datapacks do Minecraft.",
+                
+                // Conhecimento - Outro Lado
+                knowledgeTitle: "O Outro Lado",
+                knowledgeSubtitle: "História e mistérios",
+                lore1: "\"Antes do Overworld, antes do Nether e do End, existia apenas o Outro Lado. Um reino de pura essência onde as Entidades Primordiais nasceram. Quando o universo de Minecraft foi criado, partes do Outro Lado vazaram para nossa realidade, trazendo consigo fragmentos de suas criaturas e artefatos.\"",
+                knowledgeP1: "O Outro Lado não é uma dimensão acessível pelos meios convencionais. É um plano de existência pura, onde:",
+                knowledgeList1: [
+                    "<span class=\"highlight\">O tempo não é linear</span>: Passado, presente e futuro coexistem",
+                    "<span class=\"highlight\">As leis da física são maleáveis</span>: A realidade se molda à vontade das entidades",
+                    "<span class=\"highlight\">Criaturas impossíveis</span>: Seres que desafiam a compreensão habitam este lugar"
+                ],
+                knowledgeP2: "Alguns artefatos, como a <span class=\"highlight\">Câmera Fotográfica</span>, possuem a capacidade rara de trazer brevemente criaturas do Outro Lado para nosso mundo. Estas invocações são sempre temporárias e instáveis.",
+                lore2: "\"Rumores entre os estudiosos falam de uma quinta entidade: o <span class=\"highlight\">Medo</span>. Dizem que ela nasceu das primeiras sombras do Outro Lado, alimentando-se do terror que as outras entidades causavam. Seus artefatos ainda não foram encontrados, mas alguns acreditam que ela está apenas esperando...\"",
+                knowledgeP3: "<span class=\"highlight\">Atualizações futuras</span> explorarão mais sobre o Outro Lado e introduzirão artefatos da entidade de Medo, cada um focando em mecânicas de susto, paralisia e ilusões.",
+                
+                // Morte
+                deathTitle: "Artefatos da Morte",
+                deathSubtitle: "Mecânicas implementáveis em datapacks",
+                deathP1: "Os artefatos da Morte no Bread of Minecraft focam em mecânicas de <span class=\"highlight\">tempo, sacrifício e consequências</span> que são totalmente implementáveis em datapacks:",
+                deathH41: "Máscara da Morte (Revisada)",
+                deathP2: "Versão simplificada para datapack:",
+                deathList1: [
+                    "<span class=\"highlight\">Equipar</span>: Ativa uma missão de 24 horas de tempo real",
+                    "<span class=\"highlight\">Missão</span>: Derrotar um número específico de mobs (ex: 50 zumbis)",
+                    "<span class=\"highlight\">Recompensa</span>: Se concluída em 24h, a máscara concede Resistência I permanente",
+                    "<span class=\"highlight\">Falha</span>: Se não concluída, aplica Fraqueza II por 1 hora real",
+                    "<span class=\"highlight\">Implementação</span>: Usando scoreboards para contar kills e time"
+                ],
+                deathH42: "Relógio do Tempo Perdido (Novo)",
+                deathP3: "Um artefato que manipula o tempo de forma limitada:",
+                deathList2: [
+                    "<span class=\"highlight\">Uso único por dia</span>: Retorna o jogador 30 segundos no tempo",
+                    "<span class=\"highlight\">Custo</span>: Consome 5 níveis de experiência",
+                    "<span class=\"highlight\">Implementação</span>: Salva a posição do jogador a cada 30s e permite retornar"
+                ],
+                deathP4: "Todas essas mecânicas usam <span class=\"highlight\">sistemas de scoreboard, NBT tags e comandos schedule</span> disponíveis em datapacks.",
+                
+                // Energia
+                energyTitle: "Novos Artefatos da Energia (WIP)",
+                energySubtitle: "Em desenvolvimento - Implementáveis em datapacks",
+                energyP1: "Expandindo o arsenal da Energia com novos itens que mantêm o tema de caos e transformação, todos atualmente em desenvolvimento:",
+                item1Title: "Máscara de Energia",
+                item1Desc: "Uma máscara que canaliza o caos puro. Quando equipada, concede efeitos aleatórios de velocidade ou lentidão, força ou fraqueza, em ciclos imprevisíveis. O preço do poder instável.",
+                item2Title: "Katana do Caos",
+                item2Desc: "Uma lâmina que muda suas propriedades a cada golpe. Dano, efeitos e até o tipo de dano são aleatórios. Nunca sabe-se o que esperar - nem o portador, nem o inimigo.",
+                item3Title: "Aparelho",
+                item3Desc: "Um dispositivo complexo que interage com o ambiente de formas imprevisíveis. Pode criar campos de força, inverter gravidade localmente, ou causar pequenas anomalias temporárias.",
+                wip: "EM DESENVOLVIMENTO",
+                energyP2: "<span class=\"highlight\">Status de desenvolvimento</span>: Todos esses itens estão em fase de prototipagem. As mecânicas planejadas incluem:",
+                energyList1: [
+                    "<span class=\"highlight\">Aleatoriedade controlada</span>: Sistemas de RNG usando scoreboards",
+                    "<span class=\"highlight\">Efeitos cíclicos</span>: Alterações periódicas nas propriedades dos itens",
+                    "<span class=\"highlight\">Interação ambiental</span>: Efeitos que modificam o mundo ao redor",
+                    "<span class=\"highlight\">Balanceamento progressivo</span>: Testes contínuos para garantir jogabilidade justa"
+                ],
+                energyP3: "Cada artefato está sendo projetado para funcionar dentro das limitações dos datapacks do Minecraft, sem necessidade de mods.",
+                
+                // Seção WIP
+                wipTitle: "🚧 CONTEÚDO EM DESENVOLVIMENTO",
+                wipP1: "Os novos artefatos da Energia estão atualmente em fase de prototipagem e testes.",
+                wipP2: "Previsão de lançamento: Em atualizações futuras do Bread of Minecraft.",
+                
+                // Próximas atualizações
+                updatesTitle: "PRÓXIMAS ATUALIZAÇÕES",
+                badge1: "ARTEFATOS DO MEDO",
+                badge2: "SISTEMA DE MISSÕES",
+                badge3: "NOVAS CRIATURAS",
+                badge4: "DUNGEONS TEMÁTICAS",
+                badge5: "MULTIPLAYER",
+                badge6: "EVENTOS DINÂMICOS",
+                updatesP: "O Bread of Minecraft é desenvolvido pensando na implementação via datapacks. Todos os recursos são 100% compatíveis com Minecraft Vanilla!",
+                
+                // Footer
+                footerLogo: "BREAD OF MINECRAFT",
+                footerText: "Todo o conteúdo do Bread of Minecraft é projetado para ser implementado via datapacks do Minecraft Vanilla.<br><br><span style=\"color: var(--mc-yellow);\">Nota de desenvolvimento</span>: Itens marcados como WIP (Work in Progress) estão em fase de prototipagem e sujeitos a alterações.",
+                footerNote: "Nota de desenvolvimento",
+                copyright: "&copy; 2023 Bread of Minecraft. Todos os sistemas são implementáveis via datapacks do Minecraft 1.20+."
+            },
+            
+            en: {
+                // Botão de idioma
+                languageText: "Português",
+                
+                // Header
+                back: "BACK",
+                curiosities: "CURIOSITIES",
+                title: "EXTRA CONTENT",
+                subtitle: "Additional information and artifacts in development",
+                
+                // Título da seção
+                sectionTitle: "EXPANDED INFORMATION",
+                
+                // Sistema de Sangue
+                bloodTitle: "Blood System",
+                bloodSubtitle: "Simplified mechanics for datapacks",
+                bloodP1: "In Bread of Minecraft, Blood artifacts share a common characteristic: <span class=\"highlight\">life absorption</span>. This mechanic has been simplified to be implementable in datapacks:",
+                bloodList1: [
+                    "<span class=\"highlight\">All Blood items</span>: Have a life steal effect",
+                    "<span class=\"highlight\">Enhanced regeneration</span>: Heals the player beyond normal when hitting enemies",
+                    "<span class=\"highlight\">Blood damage</span>: Some items apply extra damage that cannot be normally healed",
+                    "<span class=\"highlight\">Bleeding effect</span>: Enemies continue to lose life after being hit"
+                ],
+                bloodP2: "Practical example: A Blood sword might have:",
+                bloodList2: [
+                    "+2 damage against living creatures",
+                    "Steals 1 heart of life per attack",
+                    "Applies bleeding effect for 5 seconds"
+                ],
+                bloodP3: "All these mechanics are possible using <span class=\"highlight\">potion effects, custom attributes and NBT tags</span> available in Minecraft datapacks.",
+                
+                // Conhecimento - Outro Lado
+                knowledgeTitle: "The Other Side",
+                knowledgeSubtitle: "History and mysteries",
+                lore1: "\"Before the Overworld, before the Nether and the End, there was only the Other Side. A realm of pure essence where the Primordial Entities were born. When the Minecraft universe was created, parts of the Other Side leaked into our reality, bringing fragments of its creatures and artifacts.\"",
+                knowledgeP1: "The Other Side is not a dimension accessible by conventional means. It is a plane of pure existence where:",
+                knowledgeList1: [
+                    "<span class=\"highlight\">Time is not linear</span>: Past, present and future coexist",
+                    "<span class=\"highlight\">Physics laws are malleable</span>: Reality molds to the will of the entities",
+                    "<span class=\"highlight\">Impossible creatures</span>: Beings that defy comprehension inhabit this place"
+                ],
+                knowledgeP2: "Some artifacts, like the <span class=\"highlight\">Camera</span>, have the rare ability to briefly bring creatures from the Other Side to our world. These summonings are always temporary and unstable.",
+                lore2: "\"Rumors among scholars speak of a fifth entity: <span class=\"highlight\">Fear</span>. They say it was born from the first shadows of the Other Side, feeding on the terror that the other entities caused. Its artifacts have not yet been found, but some believe it is just waiting...\"",
+                knowledgeP3: "<span class=\"highlight\">Future updates</span> will explore more about the Other Side and introduce artifacts from the Fear entity, each focusing on scare, paralysis and illusion mechanics.",
+                
+                // Morte
+                deathTitle: "Death Artifacts",
+                deathSubtitle: "Implementable mechanics in datapacks",
+                deathP1: "Death artifacts in Bread of Minecraft focus on <span class=\"highlight\">time, sacrifice and consequences</span> mechanics that are fully implementable in datapacks:",
+                deathH41: "Death Mask (Revised)",
+                deathP2: "Simplified version for datapack:",
+                deathList1: [
+                    "<span class=\"highlight\">Equip</span>: Activates a 24-hour real-time mission",
+                    "<span class=\"highlight\">Mission</span>: Defeat a specific number of mobs (ex: 50 zombies)",
+                    "<span class=\"highlight\">Reward</span>: If completed in 24h, the mask grants permanent Resistance I",
+                    "<span class=\"highlight\">Failure</span>: If not completed, applies Weakness II for 1 real hour",
+                    "<span class=\"highlight\">Implementation</span>: Using scoreboards to count kills and time"
+                ],
+                deathH42: "Lost Time Clock (New)",
+                deathP3: "An artifact that manipulates time in a limited way:",
+                deathList2: [
+                    "<span class=\"highlight\">One use per day</span>: Returns the player 30 seconds in time",
+                    "<span class=\"highlight\">Cost</span>: Consumes 5 experience levels",
+                    "<span class=\"highlight\">Implementation</span>: Saves player position every 30s and allows return"
+                ],
+                deathP4: "All these mechanics use <span class=\"highlight\">scoreboard systems, NBT tags and schedule commands</span> available in datapacks.",
+                
+                // Energia
+                energyTitle: "New Energy Artifacts (WIP)",
+                energySubtitle: "In development - Implementable in datapacks",
+                energyP1: "Expanding the Energy arsenal with new items that maintain the theme of chaos and transformation, all currently in development:",
+                item1Title: "Energy Mask",
+                item1Desc: "A mask that channels pure chaos. When equipped, grants random effects of speed or slowness, strength or weakness, in unpredictable cycles. The price of unstable power.",
+                item2Title: "Katana of Chaos",
+                item2Desc: "A blade that changes its properties with each strike. Damage, effects, and even damage type are random. One never knows what to expect - neither the wielder nor the enemy.",
+                item3Title: "Apparatus",
+                item3Desc: "A complex device that interacts with the environment in unpredictable ways. Can create force fields, locally invert gravity, or cause small temporary anomalies.",
+                wip: "IN DEVELOPMENT",
+                energyP2: "<span class=\"highlight\">Development status</span>: All these items are in prototyping phase. Planned mechanics include:",
+                energyList1: [
+                    "<span class=\"highlight\">Controlled randomness</span>: RNG systems using scoreboards",
+                    "<span class=\"highlight\">Cyclic effects</span>: Periodic changes in item properties",
+                    "<span class=\"highlight\">Environmental interaction</span>: Effects that modify the surrounding world",
+                    "<span class=\"highlight\">Progressive balancing</span>: Continuous testing to ensure fair gameplay"
+                ],
+                energyP3: "Each artifact is being designed to work within the limitations of Minecraft datapacks, with no mods required.",
+                
+                // Seção WIP
+                wipTitle: "🚧 CONTENT IN DEVELOPMENT",
+                wipP1: "The new Energy artifacts are currently in prototyping and testing phase.",
+                wipP2: "Release forecast: In future updates of Bread of Minecraft.",
+                
+                // Próximas atualizações
+                updatesTitle: "UPCOMING UPDATES",
+                badge1: "FEAR ARTIFACTS",
+                badge2: "QUEST SYSTEM",
+                badge3: "NEW CREATURES",
+                badge4: "THEMATIC DUNGEONS",
+                badge5: "MULTIPLAYER",
+                badge6: "DYNAMIC EVENTS",
+                updatesP: "Bread of Minecraft is developed with datapack implementation in mind. All resources are 100% compatible with Minecraft Vanilla!",
+                
+                // Footer
+                footerLogo: "BREAD OF MINECRAFT",
+                footerText: "All Bread of Minecraft content is designed to be implemented via Minecraft Vanilla datapacks.<br><br><span style=\"color: var(--mc-yellow);\">Development note</span>: Items marked as WIP (Work in Progress) are in prototyping phase and subject to changes.",
+                footerNote: "Development note",
+                copyright: "&copy; 2023 Bread of Minecraft. All systems are implementable via Minecraft 1.20+ datapacks."
+            }
+        };
+
+        // Estado do idioma
+        let currentLang = 'pt';
+        const savedLang = localStorage.getItem('breadOfMinecraftLang');
+        if (savedLang) {
+            currentLang = savedLang;
+        }
+
+        // Função para aplicar tradução
+        function applyTranslation(lang) {
+            const trans = translations[lang];
+            
+            // Botão de idioma
+            document.getElementById('languageText').textContent = trans.languageText;
+            
+            // Header
+            document.querySelectorAll('.lang-back').forEach(el => el.textContent = trans.back);
+            document.querySelectorAll('.lang-curiosities').forEach(el => el.textContent = trans.curiosities);
+            document.querySelectorAll('.lang-title').forEach(el => el.textContent = trans.title);
+            document.querySelectorAll('.lang-subtitle').forEach(el => el.textContent = trans.subtitle);
+            
+            // Título da seção
+            document.querySelectorAll('.lang-section-title').forEach(el => el.textContent = trans.sectionTitle);
+            
+            // Sistema de Sangue
+            document.querySelectorAll('.lang-blood-title').forEach(el => el.textContent = trans.bloodTitle);
+            document.querySelectorAll('.lang-blood-subtitle').forEach(el => el.textContent = trans.bloodSubtitle);
+            document.querySelectorAll('.lang-blood-p1').forEach(el => el.innerHTML = trans.bloodP1);
+            document.querySelectorAll('.lang-blood-list1').forEach((el, index) => {
+                el.innerHTML = trans.bloodList1.map(item => `<li>${item}</li>`).join('');
+            });
+            document.querySelectorAll('.lang-blood-p2').forEach(el => el.textContent = trans.bloodP2);
+            document.querySelectorAll('.lang-blood-list2').forEach((el, index) => {
+                el.innerHTML = trans.bloodList2.map(item => `<li>${item}</li>`).join('');
+            });
+            document.querySelectorAll('.lang-blood-p3').forEach(el => el.innerHTML = trans.bloodP3);
+            
+            // Conhecimento
+            document.querySelectorAll('.lang-knowledge-title').forEach(el => el.textContent = trans.knowledgeTitle);
+            document.querySelectorAll('.lang-knowledge-subtitle').forEach(el => el.textContent = trans.knowledgeSubtitle);
+            document.querySelectorAll('.lang-lore1').forEach(el => el.innerHTML = trans.lore1);
+            document.querySelectorAll('.lang-knowledge-p1').forEach(el => el.textContent = trans.knowledgeP1);
+            document.querySelectorAll('.lang-knowledge-list1').forEach((el, index) => {
+                el.innerHTML = trans.knowledgeList1.map(item => `<li>${item}</li>`).join('');
+            });
+            document.querySelectorAll('.lang-knowledge-p2').forEach(el => el.innerHTML = trans.knowledgeP2);
+            document.querySelectorAll('.lang-lore2').forEach(el => el.innerHTML = trans.lore2);
+            document.querySelectorAll('.lang-knowledge-p3').forEach(el => el.innerHTML = trans.knowledgeP3);
+            
+            // Morte
+            document.querySelectorAll('.lang-death-title').forEach(el => el.textContent = trans.deathTitle);
+            document.querySelectorAll('.lang-death-subtitle').forEach(el => el.textContent = trans.deathSubtitle);
+            document.querySelectorAll('.lang-death-p1').forEach(el => el.innerHTML = trans.deathP1);
+            document.querySelectorAll('.lang-death-h4-1').forEach(el => el.textContent = trans.deathH41);
+            document.querySelectorAll('.lang-death-p2').forEach(el => el.textContent = trans.deathP2);
+            document.querySelectorAll('.lang-death-list1').forEach((el, index) => {
+                el.innerHTML = trans.deathList1.map(item => `<li>${item}</li>`).join('');
+            });
+            document.querySelectorAll('.lang-death-h4-2').forEach(el => el.textContent = trans.deathH42);
+            document.querySelectorAll('.lang-death-p3').forEach(el => el.textContent = trans.deathP3);
+            document.querySelectorAll('.lang-death-list2').forEach((el, index) => {
+                el.innerHTML = trans.deathList2.map(item => `<li>${item}</li>`).join('');
+            });
+            document.querySelectorAll('.lang-death-p4').forEach(el => el.innerHTML = trans.deathP4);
+            
+            // Energia
+            document.querySelectorAll('.lang-energy-title').forEach(el => el.textContent = trans.energyTitle);
+            document.querySelectorAll('.lang-energy-subtitle').forEach(el => el.textContent = trans.energySubtitle);
+            document.querySelectorAll('.lang-energy-p1').forEach(el => el.textContent = trans.energyP1);
+            document.querySelectorAll('.lang-item1-title').forEach(el => el.textContent = trans.item1Title);
+            document.querySelectorAll('.lang-item1-desc').forEach(el => el.textContent = trans.item1Desc);
+            document.querySelectorAll('.lang-item2-title').forEach(el => el.textContent = trans.item2Title);
+            document.querySelectorAll('.lang-item2-desc').forEach(el => el.textContent = trans.item2Desc);
+            document.querySelectorAll('.lang-item3-title').forEach(el => el.textContent = trans.item3Title);
+            document.querySelectorAll('.lang-item3-desc').forEach(el => el.textContent = trans.item3Desc);
+            document.querySelectorAll('.lang-wip').forEach(el => el.textContent = trans.wip);
+            document.querySelectorAll('.lang-energy-p2').forEach(el => el.innerHTML = trans.energyP2);
+            document.querySelectorAll('.lang-energy-list1').forEach((el, index) => {
+                el.innerHTML = trans.energyList1.map(item => `<li>${item}</li>`).join('');
+            });
+            document.querySelectorAll('.lang-energy-p3').forEach(el => el.textContent = trans.energyP3);
+            
+            // Seção WIP
+            document.querySelectorAll('.lang-wip-title').forEach(el => el.textContent = trans.wipTitle);
+            document.querySelectorAll('.lang-wip-p1').forEach(el => el.textContent = trans.wipP1);
+            document.querySelectorAll('.lang-wip-p2').forEach(el => el.textContent = trans.wipP2);
+            
+            // Próximas atualizações
+            document.querySelectorAll('.lang-updates-title').forEach(el => el.textContent = trans.updatesTitle);
+            document.querySelectorAll('.lang-badge1').forEach(el => el.textContent = trans.badge1);
+            document.querySelectorAll('.lang-badge2').forEach(el => el.textContent = trans.badge2);
+            document.querySelectorAll('.lang-badge3').forEach(el => el.textContent = trans.badge3);
+            document.querySelectorAll('.lang-badge4').forEach(el => el.textContent = trans.badge4);
+            document.querySelectorAll('.lang-badge5').forEach(el => el.textContent = trans.badge5);
+            document.querySelectorAll('.lang-badge6').forEach(el => el.textContent = trans.badge6);
+            document.querySelectorAll('.lang-updates-p').forEach(el => el.textContent = trans.updatesP);
+            
+            // Footer
+            document.querySelectorAll('.lang-footer-logo').forEach(el => el.textContent = trans.footerLogo);
+            document.querySelectorAll('.lang-footer-text').forEach(el => el.innerHTML = trans.footerText);
+            document.querySelectorAll('.lang-footer-note').forEach(el => el.textContent = trans.footerNote);
+            document.querySelectorAll('.lang-copyright').forEach(el => el.innerHTML = trans.copyright);
+            
+            // Atualizar idioma atual e salvar
+            currentLang = lang;
+            localStorage.setItem('breadOfMinecraftLang', lang);
+            
+            // Atualizar atributo lang do HTML
+            document.documentElement.lang = lang === 'pt' ? 'pt-br' : 'en';
+        }
+
+        // Inicializar com idioma salvo
+        if (savedLang) {
+            applyTranslation(savedLang);
+        }
+
+        // Event listener para o botão de idioma
+        document.getElementById('languageToggle').addEventListener('click', function() {
+            const newLang = currentLang === 'pt' ? 'en' : 'pt';
+            applyTranslation(newLang);
+        });
+
+        // Adicionar efeito de loading
+        document.body.classList.add('loading');
+        
+        window.addEventListener('load', () => {
+            document.body.classList.remove('loading');
+            
+            // Pré-carregar imagens
+            const preloadImages = [
+                'imagens/logo.png',
+                'imagens/fundo2.jpg'
+            ];
+            
+            preloadImages.forEach(src => {
+                const img = new Image();
+                img.src = src;
+            });
+            
+            // Adicionar animação aos cards
+            const cards = document.querySelectorAll('.extra-card, .new-item-card');
+            cards.forEach((card, index) => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                
+                setTimeout(() => {
+                    card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }, 100 + (index * 100));
+            });
+        });
+        
+        // Adicionar tooltips simples
+        const badges = document.querySelectorAll('.mc-badge');
+        badges.forEach(badge => {
+            badge.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-3px)';
+                this.style.boxShadow = '3px 5px 0 rgba(0,0,0,0.5)';
+            });
+            
+            badge.addEventListener('mouseleave', function() {
+                this.style.transform = '';
+                this.style.boxShadow = '';
+            });
+        });
+        
+        // Efeito pulsante para WIP
+        const wipNotes = document.querySelectorAll('.wip-note');
+        wipNotes.forEach(note => {
+            setInterval(() => {
+                note.style.opacity = note.style.opacity === '0.7' ? '1' : '0.7';
+            }, 1000);
+        });
+    </script>
+</body>
+</html>

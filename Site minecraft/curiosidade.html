@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bread of Minecraft - Curiosidades</title>
+    <link rel="icon" href="imagens/logo.png" type="image/png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* ===== VARIÁVEIS E RESET ===== */
+        :root {
+            --mc-dark: #2d2d2d;
+            --mc-darker: #1a1a1a;
+            --mc-green: #55aa55;
+            --mc-red: #aa0000;
+            --mc-blue: #5555ff;
+            --mc-purple: #aa00aa;
+            --mc-yellow: #ffaa00;
+            --mc-gray: #aaaaaa;
+            --mc-light: #f5f5f5;
+            --mc-border: #555555;
+            --mc-shadow: rgba(0, 0, 0, 0.7);
+            
+            --border-sangue: #aa0000;
+            --border-energia: #55aa55;
+            --border-conhecimento: #5555ff;
+            --border-morte: #555555;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        /* ===== TIPOGRAFIA ===== */
+        @font-face {
+            font-family: 'Minecraft';
+            src: url('https://fonts.cdnfonts.com/s/14550/Minecraft.woff') format('woff');
+            font-display: swap;
+        }
+        
+        body {
+            background-color: var(--mc-darker);
+            color: var(--mc-light);
+            font-family: 'Minecraft', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        /* ===== LAYOUT CONTAINER ===== */
+        .mc-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            width: 100%;
+        }
+        
+        /* ===== BOTÃO DE IDIOMA ===== */
+        .language-switcher {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+        }
+        
+        .lang-btn {
+            background: linear-gradient(145deg, var(--mc-blue), #3333cc);
+            color: white;
+            border: 4px solid #2222aa;
+            padding: 10px 20px;
+            font-family: 'Minecraft', monospace;
+            font-size: 1rem;
+            cursor: pointer;
+            box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.5);
+            text-decoration: none;
+            border-radius: 4px;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            white-space: nowrap;
+            text-align: center;
+            z-index: 1001;
+        }
+        
+        .lang-btn:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.5);
+            background: linear-gradient(145deg, #4444ff, var(--mc-blue));
+        }
+        
+        /* ===== HEADER ===== */
+        .mc-header {
+            background: 
+                linear-gradient(rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.85)),
+                url('imagens/fundo3.jpg') center/cover no-repeat;
+            padding: 25px 0;
+            border-bottom: 8px solid var(--mc-border);
+            position: relative;
+            box-shadow: 0 4px 20px var(--mc-shadow);
+            min-height: 200px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .mc-header::after {
+            content: "";
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, 
+                var(--mc-red) 0%, 
+                var(--mc-green) 25%, 
+                var(--mc-blue) 50%, 
+                var(--mc-border) 75%, 
+                var(--mc-yellow) 100%);
+        }
+        
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .curiosity-btn {
+            background: linear-gradient(145deg, var(--mc-yellow), #cc8800);
+            color: #2d2d2d;
+            border: 4px solid #aa6600;
+            padding: 12px 25px;
+            font-family: 'Minecraft', monospace;
+            font-size: 1.1rem;
+            cursor: pointer;
+            box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.5);
+            text-decoration: none;
+            border-radius: 4px;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            white-space: nowrap;
+        }
+        
+        .back-btn {
+            background: linear-gradient(145deg, var(--mc-blue), #3333cc);
+            color: white;
+            border: 4px solid #2222aa;
+        }
+        
+        .back-btn:hover {
+            background: linear-gradient(145deg, #6666ff, var(--mc-blue));
+        }
+        
+        .curiosity-btn:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.5);
+        }
+        
+        .header-content {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 25px;
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        
+        .logo-real {
+            width: 80px;
+            height: 80px;
+            object-fit: contain;
+            filter: drop-shadow(3px 3px 0 #000) brightness(1.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .logo-real:hover {
+            transform: scale(1.05);
+        }
+        
+        .site-title {
+            font-size: clamp(2rem, 5vw, 3.2rem);
+            color: var(--mc-yellow);
+            text-shadow: 
+                3px 3px 0 #000, 
+                5px 5px 0 rgba(170, 170, 0, 0.3);
+            letter-spacing: 2px;
+            text-align: center;
+        }
+        
+        .site-subtitle {
+            font-size: clamp(0.9rem, 2vw, 1.2rem);
+            color: var(--mc-gray);
+            margin-top: 10px;
+            text-shadow: 2px 2px 0 #000;
+            width: 100%;
+            text-align: center;
+        }
+        
+        /* ===== SEÇÃO GIF ===== */
+        .gif-section {
+            padding: 30px 0;
+            background: linear-gradient(180deg, rgba(0,0,0,0.8) 0%, rgba(26,26,26,0.9) 100%);
+            border-bottom: 4px solid var(--mc-border);
+            text-align: center;
+        }
+        
+        .gif-container {
+            max-width: 800px;
+            margin: 0 auto;
+            border: 6px solid var(--mc-yellow);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 
+                0 8px 25px rgba(0, 0, 0, 0.7),
+                0 0 30px rgba(255, 170, 0, 0.2);
+        }
+        
+        .page-gif {
+            width: 100%;
+            height: auto;
+            display: block;
+            max-height: 400px;
+            object-fit: cover;
+        }
+        
+        .gif-caption {
+            color: var(--mc-gray);
+            font-size: 0.9rem;
+            margin-top: 10px;
+            font-style: italic;
+        }
+        
+        /* ===== SEÇÃO FAQ ===== */
+        .faq-section {
+            padding: 60px 0;
+            background: linear-gradient(180deg, rgba(0,0,0,0.4) 0%, rgba(26,26,26,0.8) 100%);
+            border-bottom: 4px solid var(--mc-border);
+            position: relative;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: clamp(1.8rem, 4vw, 2.5rem);
+            color: var(--mc-yellow);
+            margin-bottom: 40px;
+            text-shadow: 3px 3px 0 #000;
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: "";
+            display: block;
+            width: min(200px, 80%);
+            height: 4px;
+            background: linear-gradient(90deg, transparent, var(--mc-green), transparent);
+            margin: 15px auto 0;
+            box-shadow: 2px 2px 0 #000;
+            border-radius: 2px;
+        }
+        
+        .faq-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            margin-top: 30px;
+        }
+        
+        .faq-card {
+            background: linear-gradient(145deg, rgba(45,45,45,0.9) 0%, rgba(30,30,30,0.9) 100%);
+            border: 4px solid var(--mc-border);
+            padding: 25px;
+            border-radius: 4px;
+            box-shadow: 
+                0 6px 0 rgba(0, 0, 0, 0.5),
+                inset 0 0 20px rgba(0,0,0,0.3);
+            transition: all 0.3s ease;
+        }
+        
+        .faq-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--mc-yellow);
+            box-shadow: 
+                0 10px 15px rgba(0, 0, 0, 0.4),
+                inset 0 0 30px rgba(255,170,0,0.1);
+        }
+        
+        .faq-question {
+            font-size: 1.3rem;
+            color: var(--mc-green);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .faq-question i {
+            color: var(--mc-yellow);
+        }
+        
+        .faq-answer {
+            color: var(--mc-gray);
+            line-height: 1.5;
+            font-size: 1rem;
+        }
+        
+        /* ===== SEÇÃO DE INFORMAÇÕES ===== */
+        .info-section {
+            padding: 60px 0;
+            background-color: var(--mc-darker);
+            position: relative;
+        }
+        
+        .info-cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .info-card {
+            background: linear-gradient(145deg, rgba(45,45,45,0.9) 0%, rgba(30,30,30,0.9) 100%);
+            border: 4px solid;
+            border-radius: 4px;
+            padding: 25px;
+            transition: all 0.3s ease;
+            box-shadow: 
+                0 6px 0 rgba(0,0,0,0.5),
+                inset 0 0 20px rgba(0,0,0,0.3);
+            text-align: center;
+        }
+        
+        .info-card.sangue { 
+            border-color: var(--border-sangue); 
+        }
+        .info-card.energia { 
+            border-color: var(--border-energia); 
+        }
+        .info-card.conhecimento { 
+            border-color: var(--border-conhecimento); 
+        }
+        
+        .info-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 
+                0 15px 25px var(--mc-shadow),
+                inset 0 0 30px rgba(255,255,255,0.05);
+        }
+        
+        .info-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .info-card.sangue .info-icon { 
+            color: var(--border-sangue); 
+            text-shadow: 0 0 15px rgba(170,0,0,0.7);
+        }
+        .info-card.energia .info-icon { 
+            color: var(--border-energia); 
+            text-shadow: 0 0 15px rgba(85,170,85,0.7);
+        }
+        .info-card.conhecimento .info-icon { 
+            color: var(--border-conhecimento); 
+            text-shadow: 0 0 15px rgba(85,85,255,0.7);
+        }
+        
+        .info-title {
+            font-size: 1.3rem;
+            color: white;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 0 #000;
+        }
+        
+        .info-text {
+            color: #cccccc;
+            line-height: 1.5;
+            font-size: 0.95rem;
+        }
+        
+        /* ===== SEÇÃO DE ATUALIZAÇÕES ===== */
+        .update-section {
+            padding: 60px 0;
+            background: linear-gradient(180deg, rgba(26,26,26,0.9) 0%, rgba(0,0,0,0.4) 100%);
+            border-bottom: 4px solid var(--mc-border);
+        }
+        
+        .update-card {
+            background: linear-gradient(145deg, rgba(45,45,45,0.9) 0%, rgba(30,30,30,0.9) 100%);
+            border: 4px solid var(--mc-yellow);
+            border-radius: 4px;
+            padding: 30px;
+            max-width: 800px;
+            margin: 0 auto;
+            box-shadow: 
+                0 6px 0 rgba(0,0,0,0.5),
+                inset 0 0 20px rgba(255,170,0,0.1);
+        }
+        
+        .update-title {
+            color: var(--mc-yellow);
+            font-size: 1.6rem;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 0 #000;
+            text-align: center;
+        }
+        
+        .update-text {
+            color: var(--mc-gray);
+            line-height: 1.6;
+            font-size: 1rem;
+            text-align: center;
+        }
+        
+        /* ===== FOOTER ===== */
+        .mc-footer {
+            background: linear-gradient(to top, var(--mc-dark) 0%, #222 100%);
+            padding: 40px 0 30px;
+            border-top: 8px solid var(--mc-border);
+            text-align: center;
+            position: relative;
+        }
+        
+        .mc-footer::before {
+            content: "";
+            position: absolute;
+            top: -8px;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, 
+                var(--mc-yellow) 0%, 
+                var(--mc-border) 25%, 
+                var(--mc-blue) 50%, 
+                var(--mc-green) 75%, 
+                var(--mc-red) 100%);
+        }
+        
+        .footer-logo {
+            font-size: 2rem;
+            color: var(--mc-yellow);
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 0 #000;
+        }
+        
+        .footer-text {
+            color: var(--mc-gray);
+            max-width: 800px;
+            margin: 0 auto 30px;
+            line-height: 1.6;
+            padding: 0 20px;
+            font-size: 0.95rem;
+        }
+        
+        .copyright {
+            color: #666666;
+            font-size: 0.85rem;
+            border-top: 2px solid var(--mc-border);
+            padding-top: 20px;
+            margin-top: 20px;
+        }
+        
+        /* ===== RESPONSIVIDADE ===== */
+        @media (max-width: 1024px) {
+            .faq-grid,
+            .info-cards {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .header-top {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .logo-container {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .faq-card,
+            .info-card,
+            .update-card {
+                padding: 20px;
+            }
+            
+            .gif-container {
+                max-width: 95%;
+            }
+            
+            .language-switcher {
+                top: 10px;
+                right: 10px;
+            }
+            
+            .lang-btn {
+                padding: 8px 15px;
+                font-size: 0.9rem;
+            }
+            
+            .mc-header {
+                min-height: 180px;
+                padding: 20px 0;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .mc-container {
+                padding: 0 15px;
+            }
+            
+            .faq-question {
+                font-size: 1.1rem;
+            }
+            
+            .faq-answer {
+                font-size: 0.9rem;
+            }
+            
+            .language-switcher {
+                position: absolute;
+                top: 10px;
+                right: 10px;
+            }
+            
+            .mc-header {
+                min-height: 160px;
+                padding: 15px 0;
+            }
+        }
+        
+        /* ===== SCROLLBAR PERSONALIZADA ===== */
+        ::-webkit-scrollbar {
+            width: 12px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: var(--mc-dark);
+            border-left: 2px solid var(--mc-border);
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(to bottom, var(--mc-yellow), var(--mc-green));
+            border: 2px solid var(--mc-border);
+            border-radius: 6px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(to bottom, var(--mc-yellow), var(--mc-blue));
+        }
+        
+        /* ===== ANIMAÇÕES ===== */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .fade-in {
+            animation: fadeInUp 0.6s ease-out forwards;
+        }
+        
+        .fade-in-delay-1 {
+            animation: fadeInUp 0.6s ease-out 0.2s forwards;
+            opacity: 0;
+        }
+        
+        .fade-in-delay-2 {
+            animation: fadeInUp 0.6s ease-out 0.4s forwards;
+            opacity: 0;
+        }
+    </style>
+    <link href="https://fonts.cdnfonts.com/css/minecraft-4" rel="stylesheet">
+</head>
+<body>
+    <!-- Botão de Idioma -->
+    <div class="language-switcher">
+        <button class="lang-btn" id="languageToggle">
+            <i class="fas fa-globe"></i>
+            <span id="languageText">English</span>
+        </button>
+    </div>
+    
+    <!-- Header -->
+    <header class="mc-header" aria-label="Cabeçalho principal">
+        <div class="mc-container">
+            <div class="header-top">
+                <a href="index.html" class="curiosity-btn back-btn">
+                    <i class="fas fa-arrow-left"></i>
+                    <span class="lang-back">VOLTAR</span>
+                </a>
+                <div style="flex-grow: 1; text-align: center;">
+                    <h1 class="site-title lang-title">BREAD OF MINECRAFT</h1>
+                </div>
+                <div style="width: 130px;"></div> <!-- Espaçador para centralização -->
+            </div>
+            <div class="header-content">
+                <div class="logo-container">
+                    <img src="imagens/logo.png" alt="Bread of Minecraft Logo" class="logo-real" loading="eager" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iODAiIGhlaWdodD0iODAiIHZpZXdCb3g9IjAgMCA4MCA4MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iODAiIGhlaWdodD0iODAiIGZpbGw9IiMyMjIiLz48dGV4dCB4PSI1MCUiIHk9IjUwJSIgZm9udC1mYW1pbHk9Ik1pbmVjcmFmdCIgZm9udC1zaXplPSIxMiIgZmlsbD0iI2FhYSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+TG9nbzwvdGV4dD48L3N2Zz4='">
+                </div>
+                <p class="site-subtitle lang-subtitle">Data Pack - Relíquias das Entidades Primordiais</p>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Seção de Imagem Estática -->
+    <section class="gif-section" aria-label="Imagem do Data Pack">
+        <div class="mc-container">
+            <div class="gif-container fade-in">
+                <img src="imagens/data.jpeg" alt="Símbolo ou logo do Data Pack" class="page-gif">
+            </div>
+            <p class="gif-caption lang-gif-caption">O poder das relíquias em suas mãos</p>
+        </div>
+    </section>
+    
+    <!-- Seção FAQ -->
+    <section class="faq-section" aria-labelledby="faq-title">
+        <div class="mc-container">
+            <h2 class="section-title lang-faq-title" id="faq-title">PERGUNTAS FREQUENTES</h2>
+            <p class="site-subtitle lang-faq-subtitle" style="text-align: center; margin-bottom: 40px; color: var(--mc-gray); font-size: 1rem;">Tire suas dúvidas sobre o data pack</p>
+            
+            <div class="faq-grid">
+                <div class="faq-card fade-in">
+                    <h3 class="faq-question"><i class="fas fa-question-circle"></i> <span class="lang-faq1-q">O data pack vai continuar sendo atualizado?</span></h3>
+                    <p class="faq-answer lang-faq1-a">Sim! Planejamos adicionar mais relíquias e conteúdo. A comunidade pode sugerir ideias para futuras atualizações.</p>
+                </div>
+                
+                <div class="faq-card fade-in-delay-1">
+                    <h3 class="faq-question"><i class="fas fa-question-circle"></i> <span class="lang-faq2-q">Posso usar duas relíquias ao mesmo tempo?</span></h3>
+                    <p class="faq-answer lang-faq2-a">Sim, mas com cuidado. Debuffs podem se acumular. Os efeitos não se cancelam - podem criar situações complexas.</p>
+                </div>
+                
+                <div class="faq-card fade-in">
+                    <h3 class="faq-question"><i class="fas fa-question-circle"></i> <span class="lang-faq3-q">Como obter relíquias no jogo?</span></h3>
+                    <p class="faq-answer lang-faq3-a">A maioria por crafts. A exceção é o Cajado de Energia, que aparece ao clicar com botão direito no Cubo de Energia.</p>
+                </div>
+                
+                <div class="faq-card fade-in-delay-1">
+                    <h3 class="faq-question"><i class="fas fa-question-circle"></i> <span class="lang-faq4-q">Planos para adicionar mais entidades?</span></h3>
+                    <p class="faq-answer lang-faq4-a">Focamos nas quatro entidades atuais. Uma quinta entidade é possível no futuro, dependendo do feedback.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Seção de Informações -->
+    <section class="info-section" aria-labelledby="info-title">
+        <div class="mc-container">
+            <h2 class="section-title lang-info-title" id="info-title">SOBRE O DATA PACK</h2>
+            <p class="site-subtitle lang-info-subtitle" style="text-align: center; margin-bottom: 40px; color: var(--mc-gray); font-size: 1rem;">Informações importantes sobre o sistema</p>
+            
+            <div class="info-cards">
+                <div class="info-card sangue fade-in">
+                    <div class="info-icon"><i class="fas fa-exclamation-triangle"></i></div>
+                    <h3 class="info-title lang-info1-title">Sistema de Riscos</h3>
+                    <p class="info-text lang-info1-text">Todas as relíquias têm riscos. Quanto mais poderosa, maiores os perigos. Leia as descrições antes de usar.</p>
+                </div>
+                
+                <div class="info-card energia fade-in-delay-1">
+                    <div class="info-icon"><i class="fas fa-users"></i></div>
+                    <h3 class="info-title lang-info2-title">Para o Servidor</h3>
+                    <p class="info-text lang-info2-text">Desenvolvido para o servidor Bread of Minecraft. Balanceado para a economia e dinâmica do servidor.</p>
+                </div>
+                
+                <div class="info-card conhecimento fade-in-delay-2">
+                    <div class="info-icon"><i class="fas fa-balance-scale"></i></div>
+                    <h3 class="info-title lang-info3-title">Balanceamento</h3>
+                    <p class="info-text lang-info3-text">Cada benefício tem uma desvantagem. Balanceado para manter o jogo desafiador e justo para todos.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Seção de Atualizações -->
+    <section class="update-section" aria-labelledby="update-title">
+        <div class="mc-container">
+            <h2 class="section-title lang-update-title" id="update-title">PRÓXIMAS ATUALIZAÇÕES</h2>
+            
+            <div class="update-card fade-in">
+                <h3 class="update-title lang-update-subtitle">O Futuro do Data Pack</h3>
+                <p class="update-text lang-update-text1">
+                    Trabalhando em novas funcionalidades: eventos sazonais, missões especiais e sistema de progressão.
+                    Fique atento às atualizações no servidor!
+                </p>
+                <p class="update-text lang-update-text2" style="margin-top: 15px; color: var(--mc-yellow); font-size: 0.95rem;">
+                    Anúncios no Discord do Bread of Minecraft.
+                </p>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer class="mc-footer" aria-label="Rodapé">
+        <div class="mc-container">
+            <div class="footer-logo lang-footer-logo">BREAD OF MINECRAFT</div>
+            <p class="footer-text lang-footer-text">Data pack desenvolvido para o servidor Bread of Minecraft. Todas as relíquias são balanceadas para multiplayer. Consulte as regras do servidor.</p>
+            <p class="copyright lang-copyright">
+                &copy; 2023 Bread of Minecraft Server. Data pack da equipe do servidor.
+                <br><span class="lang-copyright-note">Minecraft é marca da Mojang Studios.</span>
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // ===== SISTEMA DE TRADUÇÃO =====
+        const translations = {
+            pt: {
+                // Botão de idioma
+                languageText: "English",
+                
+                // Header
+                back: "VOLTAR",
+                title: "BREAD OF MINECRAFT",
+                subtitle: "Data Pack - Relíquias das Entidades Primordiais",
+                
+                // GIF Section
+                gifCaption: "O poder das relíquias em suas mãos",
+                
+                // FAQ Section
+                faqTitle: "PERGUNTAS FREQUENTES",
+                faqSubtitle: "Tire suas dúvidas sobre o data pack",
+                faq1q: "O data pack vai continuar sendo atualizado?",
+                faq1a: "Sim! Planejamos adicionar mais relíquias e conteúdo. A comunidade pode sugerir ideias para futuras atualizações.",
+                faq2q: "Posso usar duas relíquias ao mesmo tempo?",
+                faq2a: "Sim, mas com cuidado. Debuffs podem se acumular. Os efeitos não se cancelam - podem criar situações complexas.",
+                faq3q: "Como obter relíquias no jogo?",
+                faq3a: "A maioria por crafts. A exceção é o Cajado de Energia, que aparece ao clicar com botão direito no Cubo de Energia.",
+                faq4q: "Planos para adicionar mais entidades?",
+                faq4a: "Focamos nas quatro entidades atuais. Uma quinta entidade é possível no futuro, dependendo do feedback.",
+                
+                // Info Section
+                infoTitle: "SOBRE O DATA PACK",
+                infoSubtitle: "Informações importantes sobre o sistema",
+                info1title: "Sistema de Riscos",
+                info1text: "Todas as relíquias têm riscos. Quanto mais poderosa, maiores os perigos. Leia as descrições antes de usar.",
+                info2title: "Para o Servidor",
+                info2text: "Desenvolvido para o servidor Bread of Minecraft. Balanceado para a economia e dinâmica do servidor.",
+                info3title: "Balanceamento",
+                info3text: "Cada benefício tem uma desvantagem. Balanceado para manter o jogo desafiador e justo para todos.",
+                
+                // Update Section
+                updateTitle: "PRÓXIMAS ATUALIZAÇÕES",
+                updateSubtitle: "O Futuro do Data Pack",
+                updateText1: "Trabalhando em novas funcionalidades: eventos sazonais, missões especiais e sistema de progressão. Fique atento às atualizações no servidor!",
+                updateText2: "Anúncios no Discord do Bread of Minecraft.",
+                
+                // Footer
+                footerLogo: "BREAD OF MINECRAFT",
+                footerText: "Data pack desenvolvido para o servidor Bread of Minecraft. Todas as relíquias são balanceadas para multiplayer. Consulte as regras do servidor.",
+                copyright: "&copy; 2023 Bread of Minecraft Server. Data pack da equipe do servidor.",
+                copyrightNote: "Minecraft é marca da Mojang Studios."
+            },
+            
+            en: {
+                // Botão de idioma
+                languageText: "Português",
+                
+                // Header
+                back: "BACK",
+                title: "BREAD OF MINECRAFT",
+                subtitle: "Data Pack - Primordial Entities Relics",
+                
+                // GIF Section
+                gifCaption: "The power of relics in your hands",
+                
+                // FAQ Section
+                faqTitle: "FREQUENTLY ASKED QUESTIONS",
+                faqSubtitle: "Clear your doubts about the data pack",
+                faq1q: "Will the data pack continue to be updated?",
+                faq1a: "Yes! We plan to add more relics and content. The community can suggest ideas for future updates.",
+                faq2q: "Can I use two relics at the same time?",
+                faq2a: "Yes, but with caution. Debuffs can stack. Effects do not cancel each other - they can create complex situations.",
+                faq3q: "How to obtain relics in the game?",
+                faq3a: "Mostly through crafts. The exception is the Energy Staff, which appears when right-clicking the Energy Cube.",
+                faq4q: "Plans to add more entities?",
+                faq4a: "We focus on the four current entities. A fifth entity is possible in the future, depending on feedback.",
+                
+                // Info Section
+                infoTitle: "ABOUT THE DATA PACK",
+                infoSubtitle: "Important information about the system",
+                info1title: "Risk System",
+                info1text: "All relics have risks. The more powerful, the greater the dangers. Read the descriptions before using.",
+                info2title: "For the Server",
+                info2text: "Developed for the Bread of Minecraft server. Balanced for the server's economy and dynamics.",
+                info3title: "Balance",
+                info3text: "Every benefit has a disadvantage. Balanced to keep the game challenging and fair for everyone.",
+                
+                // Update Section
+                updateTitle: "UPCOMING UPDATES",
+                updateSubtitle: "The Future of the Data Pack",
+                updateText1: "Working on new features: seasonal events, special missions and progression system. Stay tuned for updates on the server!",
+                updateText2: "Announcements on Bread of Minecraft's Discord.",
+                
+                // Footer
+                footerLogo: "BREAD OF MINECRAFT",
+                footerText: "Data pack developed for the Bread of Minecraft server. All relics are balanced for multiplayer. Consult the server rules.",
+                copyright: "&copy; 2023 Bread of Minecraft Server. Data pack by the server team.",
+                copyrightNote: "Minecraft is a trademark of Mojang Studios."
+            }
+        };
+
+        // Estado do idioma
+        let currentLang = 'pt';
+        const savedLang = localStorage.getItem('breadOfMinecraftLang');
+        if (savedLang) {
+            currentLang = savedLang;
+        }
+
+        // Função para aplicar tradução
+        function applyTranslation(lang) {
+            const trans = translations[lang];
+            
+            // Botão de idioma
+            document.getElementById('languageText').textContent = trans.languageText;
+            
+            // Header
+            document.querySelectorAll('.lang-back').forEach(el => el.textContent = trans.back);
+            document.querySelectorAll('.lang-title').forEach(el => el.textContent = trans.title);
+            document.querySelectorAll('.lang-subtitle').forEach(el => el.textContent = trans.subtitle);
+            
+            // GIF Section
+            document.querySelectorAll('.lang-gif-caption').forEach(el => el.textContent = trans.gifCaption);
+            
+            // FAQ Section
+            document.querySelectorAll('.lang-faq-title').forEach(el => el.textContent = trans.faqTitle);
+            document.querySelectorAll('.lang-faq-subtitle').forEach(el => el.textContent = trans.faqSubtitle);
+            document.querySelectorAll('.lang-faq1-q').forEach(el => el.textContent = trans.faq1q);
+            document.querySelectorAll('.lang-faq1-a').forEach(el => el.textContent = trans.faq1a);
+            document.querySelectorAll('.lang-faq2-q').forEach(el => el.textContent = trans.faq2q);
+            document.querySelectorAll('.lang-faq2-a').forEach(el => el.textContent = trans.faq2a);
+            document.querySelectorAll('.lang-faq3-q').forEach(el => el.textContent = trans.faq3q);
+            document.querySelectorAll('.lang-faq3-a').forEach(el => el.textContent = trans.faq3a);
+            document.querySelectorAll('.lang-faq4-q').forEach(el => el.textContent = trans.faq4q);
+            document.querySelectorAll('.lang-faq4-a').forEach(el => el.textContent = trans.faq4a);
+            
+            // Info Section
+            document.querySelectorAll('.lang-info-title').forEach(el => el.textContent = trans.infoTitle);
+            document.querySelectorAll('.lang-info-subtitle').forEach(el => el.textContent = trans.infoSubtitle);
+            document.querySelectorAll('.lang-info1-title').forEach(el => el.textContent = trans.info1title);
+            document.querySelectorAll('.lang-info1-text').forEach(el => el.textContent = trans.info1text);
+            document.querySelectorAll('.lang-info2-title').forEach(el => el.textContent = trans.info2title);
+            document.querySelectorAll('.lang-info2-text').forEach(el => el.textContent = trans.info2text);
+            document.querySelectorAll('.lang-info3-title').forEach(el => el.textContent = trans.info3title);
+            document.querySelectorAll('.lang-info3-text').forEach(el => el.textContent = trans.info3text);
+            
+            // Update Section
+            document.querySelectorAll('.lang-update-title').forEach(el => el.textContent = trans.updateTitle);
+            document.querySelectorAll('.lang-update-subtitle').forEach(el => el.textContent = trans.updateSubtitle);
+            document.querySelectorAll('.lang-update-text1').forEach(el => el.textContent = trans.updateText1);
+            document.querySelectorAll('.lang-update-text2').forEach(el => el.textContent = trans.updateText2);
+            
+            // Footer
+            document.querySelectorAll('.lang-footer-logo').forEach(el => el.textContent = trans.footerLogo);
+            document.querySelectorAll('.lang-footer-text').forEach(el => el.textContent = trans.footerText);
+            document.querySelectorAll('.lang-copyright').forEach(el => el.innerHTML = trans.copyright + '<br><span class="lang-copyright-note">' + trans.copyrightNote + '</span>');
+            
+            // Atualizar idioma atual e salvar
+            currentLang = lang;
+            localStorage.setItem('breadOfMinecraftLang', lang);
+            
+            // Atualizar atributo lang do HTML
+            document.documentElement.lang = lang === 'pt' ? 'pt-br' : 'en';
+        }
+
+        // Inicializar com idioma salvo
+        if (savedLang) {
+            applyTranslation(savedLang);
+        }
+
+        // Event listener para o botão de idioma
+        document.getElementById('languageToggle').addEventListener('click', function() {
+            const newLang = currentLang === 'pt' ? 'en' : 'pt';
+            applyTranslation(newLang);
+        });
+
+        // ===== ANIMAÇÃO DE SCROLL =====
+        document.addEventListener('DOMContentLoaded', function() {
+            // Adicionar classe de animação aos elementos com delay
+            const fadeElements = document.querySelectorAll('.fade-in, .fade-in-delay-1, .fade-in-delay-2');
+            
+            // Observer para animação quando elementos entram na viewport
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+            
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, observerOptions);
+            
+            fadeElements.forEach(el => {
+                observer.observe(el);
+            });
+            
+            // Efeito de hover nos cards
+            const cards = document.querySelectorAll('.faq-card, .info-card');
+            cards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-5px)';
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0)';
+                });
+            });
+            
+            // Efeito de clique nos cards (para acessibilidade)
+            cards.forEach(card => {
+                card.addEventListener('click', function() {
+                    this.style.transform = 'translateY(-5px)';
+                    setTimeout(() => {
+                        this.style.transform = 'translateY(0)';
+                    }, 300);
+                });
+                
+                card.setAttribute('tabindex', '0');
+                card.addEventListener('keydown', function(e) {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        this.click();
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
